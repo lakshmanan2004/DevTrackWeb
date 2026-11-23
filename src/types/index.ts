@@ -157,3 +157,14 @@ export interface ManagedUser {
   active: boolean;
   joined: string;
 }
+
+export interface ConnectedDevice {
+  id: string;
+  deviceType: 'desktop' | 'mobile' | 'tablet';
+  browser: string;
+  os: string;
+  ip: string;
+  loginTime: string;
+  lastActiveAt: string;
+  isCurrent: boolean;
+}

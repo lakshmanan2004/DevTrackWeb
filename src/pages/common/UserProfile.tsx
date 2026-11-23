@@ -37,6 +37,7 @@ import {
   NOTIFICATION_SOUNDS,
   playMelodiousSound
 } from '../../utils/audioAlerts';
+import { ConnectedDevicesSection } from '../../components/profile/ConnectedDevicesSection';
 
 const roleLabels: Record<string, string> = {
   developer: 'Developer',
@@ -600,6 +601,9 @@ export function UserProfile() {
                 </div>
               </form>
             </div>
+
+            {/* CONNECTED DEVICES & SESSIONS */}
+            <ConnectedDevicesSection />
 
             {/* ROLE-SPECIFIC WORKSPACE OVERVIEW */}
             {role === 'leader' && (

@@ -42,6 +42,7 @@ interface MeResponse {
   badges: Badges;
   serverDate: string;
   currentSlot: number;
+  currentSessionId?: string;
   isWorkday?: boolean;
   isHoliday?: boolean;
   holiday?: any;
@@ -52,6 +53,7 @@ interface AuthContextValue {
   user: AuthUser | null;
   badges: Badges;
   settings: MeResponse['settings'] | null;
+  currentSessionId?: string | null;
   isHoliday?: boolean;
   isWorkday?: boolean;
   holiday?: any;
@@ -80,6 +82,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [badges, setBadges] = useState<Badges>({ alerts: 0, approvals: 0, pendingWorks: 0 });
   const [settings, setSettings] = useState<MeResponse['settings'] | null>(null);
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+  const currentSessionIdRef = useRef<string | null>(null);
+  currentSessionIdRef.current = currentSessionId;
   const [isHoliday, setIsHoliday] = useState<boolean>(false);
   const [isWorkday, setIsWorkday] = useState<boolean>(true);
   const [holiday, setHoliday] = useState<any>(null);
@@ -91,6 +96,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     if (!getToken()) {
       setUser(null);
+      setCurrentSessionId(null);
       api<OrgBrandingSettings>('/api/settings/public').then((pub) => {
         setSettings((prev) => ({ ...(prev || {}), ...pub }));
       }).catch(() => {});
@@ -104,6 +110,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (me.isHoliday !== undefined) setIsHoliday(!!me.isHoliday);
       if (me.isWorkday !== undefined) setIsWorkday(!!me.isWorkday);
       if (me.holiday !== undefined) setHoliday(me.holiday);
+      if (me.currentSessionId) {
+        setCurrentSessionId(me.currentSessionId);
+      }
       
       setUser((prev) => {
         if (!prev && !me.user) return null;
@@ -264,6 +273,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsub8 = onSocketEvent('alert:update', () => {
       debouncedRefresh();
     });
+    const unsub10 = onSocketEvent('session:revoked', (payload: any) => {
+      if (payload?.sessionId && currentSessionIdRef.current && payload.sessionId === currentSessionIdRef.current) {
+        logout();
+      }
+    });
 
     return () => {
       unsub1();
@@ -275,6 +289,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       unsub7();
       unsub8();
       unsub9();
+      unsub10();
     };
   }, [user, debouncedRefresh]);
 
@@ -293,11 +308,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string, remember: boolean = true) => {
-      const res = await api<{ token: string; user: AuthUser }>('/api/auth/login', {
+      const res = await api<{ token: string; user: AuthUser; sessionId?: string }>('/api/auth/login', {
         method: 'POST',
         body: { email, password, remember }
       });
       setToken(res.token, remember);
+      if (res.sessionId) {
+        setCurrentSessionId(res.sessionId);
+      }
       setUser(res.user);
       connectSocket();
       await refresh();
@@ -315,6 +333,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setToken(null);
       disconnectSocket();
       setUser(null);
+      setCurrentSessionId(null);
       api<OrgBrandingSettings>('/api/settings/public').then((pub) => {
         setSettings((prev) => ({ ...(prev || {}), ...pub }));
       }).catch(() => {});
@@ -322,8 +341,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, badges, settings, isHoliday, isWorkday, holiday, loading, login, logout, refresh }),
-    [user, badges, settings, isHoliday, isWorkday, holiday, loading, login, logout, refresh]
+    () => ({ user, badges, settings, currentSessionId, isHoliday, isWorkday, holiday, loading, login, logout, refresh }),
+    [user, badges, settings, currentSessionId, isHoliday, isWorkday, holiday, loading, login, logout, refresh]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

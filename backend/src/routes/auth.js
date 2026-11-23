@@ -1,9 +1,11 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { User, Team, Project, WorkLog, Alert, Task } = require('../models');
-const { sign, authRequired, attachUser, ah } = require('../middleware/auth');
+const jwt = require('jsonwebtoken');
+const { User, Team, Project, WorkLog, Alert, Task, Setting, Session } = require('../models');
+const { JWT_SECRET, sign, authRequired, attachUser, ah, parseCookies } = require('../middleware/auth');
 const { dayStr, slotForNow, fmtDateLong, isWorkday, getHolidayInfo } = require('../util/time');
-const { Setting } = require('../models');
+const { parseDeviceInfo } = require('../util/device');
+const { emitToUser } = require('../sockets');
 
 const router = express.Router();
 
@@ -16,7 +18,20 @@ router.post('/login', ah(async (req, res) => {
     return res.status(401).json({ error: 'Invalid email or password' });
   }
   if (!user.active) return res.status(403).json({ error: 'This account has been deactivated' });
-  const token = sign(user);
+
+  const dev = parseDeviceInfo(req);
+  const session = await Session.create({
+    user: user._id,
+    deviceType: dev.deviceType,
+    browser: dev.browser,
+    os: dev.os,
+    ip: dev.ip,
+    userAgent: (req.headers && req.headers['user-agent']) || '',
+    createdAt: new Date(),
+    lastActiveAt: new Date()
+  });
+
+  const token = sign(user, session._id);
   const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -26,12 +41,29 @@ router.post('/login', ah(async (req, res) => {
     cookieOptions.maxAge = 7 * 24 * 60 * 60 * 1000;
   }
   res.cookie('devtrack_token', token, cookieOptions);
-  res.json({ token, user: await mePayload(user) });
+  res.json({ token, user: await mePayload(user), sessionId: String(session._id) });
 }));
 
 
 // POST /api/auth/logout
-router.post('/logout', ah(async (_req, res) => {
+router.post('/logout', ah(async (req, res) => {
+  try {
+    const header = req.headers.authorization || '';
+    let token = header.startsWith('Bearer ') ? header.slice(7) : null;
+    if (!token) {
+      const cookies = parseCookies(req);
+      token = cookies.devtrack_token || cookies.token || null;
+    }
+    if (token) {
+      const payload = jwt.verify(token, JWT_SECRET);
+      if (payload.sid) {
+        await Session.findByIdAndDelete(payload.sid);
+        emitToUser(String(payload.sub), 'session:revoked', { sessionId: String(payload.sid) });
+      }
+    }
+  } catch (_e) {
+    // ignore
+  }
   res.clearCookie('devtrack_token');
   res.json({ ok: true, message: 'Logged out successfully' });
 }));
@@ -180,17 +212,37 @@ async function badgeCounts(user) {
   return badges;
 }
 
-// GET /api/auth/me  -> { user, badges, serverDate }
+// GET /api/auth/me  -> { user, badges, serverDate, currentSessionId }
 router.get('/me', authRequired, attachUser, ah(async (req, res) => {
   const settings = await Setting.get();
   const now = new Date();
   const isWork = isWorkday(now, settings);
   const holidayInfo = getHolidayInfo(now, settings);
+
+  // If user has no current session (e.g. older token without sid), establish one
+  let currentSessionId = req.sessionId;
+  if (!currentSessionId) {
+    const dev = parseDeviceInfo(req);
+    const newSession = await Session.create({
+      user: req.user._id,
+      deviceType: dev.deviceType,
+      browser: dev.browser,
+      os: dev.os,
+      ip: dev.ip,
+      userAgent: (req.headers && req.headers['user-agent']) || '',
+      createdAt: new Date(),
+      lastActiveAt: new Date()
+    });
+    currentSessionId = String(newSession._id);
+    req.sessionId = currentSessionId;
+  }
+
   res.json({
     user: await mePayload(req.user),
     badges: await badgeCounts(req.user),
     serverDate: fmtDateLong(now),
     currentSlot: slotForNow(settings),
+    currentSessionId,
     isWorkday: isWork,
     isHoliday: holidayInfo.isHoliday,
     holiday: holidayInfo,
@@ -206,6 +258,99 @@ router.get('/me', authRequired, attachUser, ah(async (req, res) => {
       workDays: settings.workDays || [1, 2, 3, 4, 5],
       holidays: settings.holidays || []
     }
+  });
+}));
+
+// GET /api/auth/sessions -> List all connected devices/sessions for the logged-in user
+router.get('/sessions', authRequired, attachUser, ah(async (req, res) => {
+  // Ensure the current device exists in the session list
+  if (req.sessionId) {
+    const exists = await Session.findById(req.sessionId);
+    if (!exists) {
+      const dev = parseDeviceInfo(req);
+      const s = await Session.create({
+        _id: req.sessionId,
+        user: req.user._id,
+        deviceType: dev.deviceType,
+        browser: dev.browser,
+        os: dev.os,
+        ip: dev.ip,
+        userAgent: (req.headers && req.headers['user-agent']) || '',
+        createdAt: new Date(),
+        lastActiveAt: new Date()
+      });
+      req.session = s;
+    }
+  } else {
+    const dev = parseDeviceInfo(req);
+    const s = await Session.create({
+      user: req.user._id,
+      deviceType: dev.deviceType,
+      browser: dev.browser,
+      os: dev.os,
+      ip: dev.ip,
+      userAgent: (req.headers && req.headers['user-agent']) || '',
+      createdAt: new Date(),
+      lastActiveAt: new Date()
+    });
+    req.sessionId = String(s._id);
+  }
+
+  const sessions = await Session.find({ user: req.user._id }).sort({ lastActiveAt: -1 });
+  const list = sessions.map((s) => ({
+    id: String(s._id),
+    deviceType: s.deviceType || 'desktop',
+    browser: s.browser || 'Web Browser',
+    os: s.os || 'Unknown OS',
+    ip: s.ip || 'Unknown IP',
+    loginTime: s.createdAt,
+    lastActiveAt: s.lastActiveAt,
+    isCurrent: req.sessionId ? String(s._id) === String(req.sessionId) : false
+  }));
+
+  res.json({ sessions: list });
+}));
+
+// DELETE /api/auth/sessions/:id -> Sign out a specific device
+router.delete('/sessions/:id', authRequired, attachUser, ah(async (req, res) => {
+  const sessionId = req.params.id;
+  const target = await Session.findOne({ _id: sessionId, user: req.user._id });
+  if (!target) {
+    return res.status(404).json({ error: 'Device session not found or already signed out' });
+  }
+
+  await Session.findByIdAndDelete(sessionId);
+  emitToUser(String(req.user._id), 'session:revoked', { sessionId });
+
+  const isCurrent = req.sessionId && String(sessionId) === String(req.sessionId);
+  if (isCurrent) {
+    res.clearCookie('devtrack_token');
+  }
+
+  res.json({
+    ok: true,
+    isCurrent: Boolean(isCurrent),
+    message: isCurrent ? 'Current session signed out' : 'Device signed out successfully'
+  });
+}));
+
+// DELETE /api/auth/sessions -> Sign out of all other devices except the current active one
+router.delete('/sessions', authRequired, attachUser, ah(async (req, res) => {
+  const query = { user: req.user._id };
+  if (req.sessionId) {
+    query._id = { $ne: req.sessionId };
+  }
+  const removed = await Session.find(query);
+  await Session.deleteMany(query);
+
+  for (const s of removed) {
+    emitToUser(String(req.user._id), 'session:revoked', { sessionId: String(s._id) });
+  }
+
+  res.json({
+    ok: true,
+    count: removed.length,
+    message: `Signed out of ${removed.length} other device${removed.length === 1 ? '' : 's'}`
   });
 }));
 

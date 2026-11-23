@@ -35,6 +35,7 @@ import {
   NOTIFICATION_SOUNDS,
   playMelodiousSound
 } from '../../utils/audioAlerts';
+import { ConnectedDevicesSection } from '../../components/profile/ConnectedDevicesSection';
 
 export function DeveloperProfile() {
   const { user, refresh } = useAuth();
@@ -432,6 +433,8 @@ export function DeveloperProfile() {
                 </div>
               </form>
             </section>
+
+            <ConnectedDevicesSection />
 
             <section className="glass-card rounded-3xl p-6 shadow-glass">
               <h2 className="border-b border-hairline pb-3 text-sm font-bold text-navy dark:text-white">

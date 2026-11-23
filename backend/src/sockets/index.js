@@ -21,6 +21,7 @@ function initSocket(httpServer) {
       socket.data.userId = String(user._id);
       socket.data.role = user.role;
       socket.data.teamId = user.team ? String(user.team) : null;
+      socket.data.sessionId = payload.sid ? String(payload.sid) : null;
       next();
     } catch {
       next(new Error('unauthorized'));

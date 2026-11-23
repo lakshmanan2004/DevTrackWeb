@@ -235,6 +235,18 @@ const LeaveSchema = new Schema({
 });
 LeaveSchema.index({ developer: 1, date: 1 }, { unique: true });
 
+const SessionSchema = new Schema({
+  user: { type: Types.ObjectId, ref: 'User', required: true, index: true },
+  deviceType: { type: String, enum: ['desktop', 'mobile', 'tablet'], default: 'desktop' },
+  browser: { type: String, default: 'Web Browser' },
+  os: { type: String, default: 'Unknown OS' },
+  ip: { type: String, default: '' },
+  userAgent: { type: String, default: '' },
+  createdAt: { type: Date, default: Date.now },
+  lastActiveAt: { type: Date, default: Date.now }
+});
+SessionSchema.index({ user: 1, lastActiveAt: -1 });
+
 const User = model('User', UserSchema);
 const Team = model('Team', TeamSchema);
 const Project = model('Project', ProjectSchema);
@@ -245,5 +257,6 @@ const Task = model('Task', TaskSchema);
 const Alert = model('Alert', AlertSchema);
 const Setting = model('Setting', SettingSchema);
 const Leave = model('Leave', LeaveSchema);
+const Session = model('Session', SessionSchema);
 
-module.exports = { User, Team, Project, WorkLog, Commit, EodReport, Task, Alert, Setting, Leave };
+module.exports = { User, Team, Project, WorkLog, Commit, EodReport, Task, Alert, Setting, Leave, Session };

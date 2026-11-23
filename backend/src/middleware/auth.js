@@ -1,10 +1,12 @@
 const jwt = require('jsonwebtoken');
-const { User, Team, Project } = require('../models');
+const { User, Team, Project, Session } = require('../models');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'devtrack-dev-secret-change-me';
 
-function sign(user) {
-  return jwt.sign({ sub: String(user._id), role: user.role }, JWT_SECRET, { expiresIn: '7d' });
+function sign(user, sessionId = null) {
+  const payload = { sub: String(user._id), role: user.role };
+  if (sessionId) payload.sid = String(sessionId);
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 }
 
 function parseCookies(req) {
@@ -19,7 +21,7 @@ function parseCookies(req) {
   return list;
 }
 
-function authRequired(req, res, next) {
+async function authRequired(req, res, next) {
   const header = req.headers.authorization || '';
   let token = header.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) {
@@ -30,9 +32,25 @@ function authRequired(req, res, next) {
   try {
     const payload = jwt.verify(token, JWT_SECRET);
     req.userId = payload.sub;
+    req.sessionId = payload.sid || null;
+
+    if (payload.sid) {
+      const session = await Session.findById(payload.sid);
+      if (!session) {
+        return res.status(401).json({ error: 'Session has been revoked or signed out' });
+      }
+      req.session = session;
+      const now = Date.now();
+      if (!session.lastActiveAt || now - new Date(session.lastActiveAt).getTime() > 60000) {
+        Session.updateOne({ _id: session._id }, { lastActiveAt: new Date() }).exec().catch(() => {});
+      }
+    }
     next();
-  } catch {
-    return res.status(401).json({ error: 'Session expired, please log in again' });
+  } catch (err) {
+    if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+      return res.status(401).json({ error: 'Session expired, please log in again' });
+    }
+    return res.status(401).json({ error: 'Not authenticated' });
   }
 }
 
