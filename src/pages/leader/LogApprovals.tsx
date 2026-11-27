@@ -146,20 +146,21 @@ export function LogApprovals() {
         title="Log Approvals"
         subtitle="Review, approve, and provide feedback on developer daily work logs and proof submissions"
         actions={
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
+              size="sm"
               icon={<PlusIcon className="h-4 w-4" />}
               onClick={() => setAssignTaskModalOpen(true)}
             >
-              Assign New Task
+              <span className="hidden sm:inline">Assign New Task</span><span className="sm:hidden">Assign</span>
             </Button>
             {counts.changes_requested > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 shadow-2xs">
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 shadow-2xs">
                 <HighlighterIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 {counts.changes_requested} targeted changes
               </span>
             )}
-            <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 shadow-2xs">
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 shadow-2xs">
               <ClockIcon className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
               {counts.pending} pending
             </span>
@@ -167,9 +168,9 @@ export function LogApprovals() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         <div className="relative z-30 flex flex-wrap items-center justify-between gap-3 overflow-visible">
-          <div className="shrink-0">
+          <div className="max-w-full">
             <FilterPills
               size="sm"
               ariaLabel="Filter approvals"
@@ -185,9 +186,9 @@ export function LogApprovals() {
             />
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             {developers.length > 0 && (
-              <div className="w-48 xl:w-52">
+              <div className="w-full sm:w-48 xl:w-52">
                 <Select
                   size="sm"
                   fullWidth

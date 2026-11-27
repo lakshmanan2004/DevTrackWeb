@@ -246,7 +246,7 @@ export function ProjectsOverview() {
         title="Projects Overview"
         subtitle="Company-wide project details, milestones, and administration"
         actions={
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
               size="sm"
               variant="outline"
@@ -254,7 +254,7 @@ export function ProjectsOverview() {
               className="!bg-gradient-to-r !from-indigo-600/10 !to-purple-600/10 hover:!from-indigo-600/20 hover:!to-purple-600/20 !border-purple-500/30 text-purple-700 dark:text-purple-300 font-bold"
               icon={<SparklesIcon className="h-4 w-4 text-purple-600 dark:text-purple-400" />}
             >
-              AI Executive Digest
+              <span className="hidden sm:inline">AI Executive </span>Digest
             </Button>
             <Button
               size="sm"
@@ -262,13 +262,13 @@ export function ProjectsOverview() {
               onClick={() => setExportModalOpen(true)}
               icon={<DownloadIcon className="h-4 w-4 text-blue-600 dark:text-sky-400" />}
             >
-              Export Organization Timesheet
+              <span className="hidden sm:inline">Export Organization Timesheet</span><span className="sm:hidden">Export</span>
             </Button>
           </div>
         }
       />
 
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         <Banner tone="grey" icon={<EyeIcon className="h-4 w-4" />}>
           Viewing and managing company-wide projects. Administrators have full system privileges to oversee and delete projects.
         </Banner>

@@ -194,15 +194,15 @@ export default function DeveloperBadges() {
             onClick={() => navigate('/developer')}
             icon={<ArrowLeftIcon className="h-4 w-4" />}
           >
-            Back to Dashboard
+            <span className="hidden sm:inline">Back to Dashboard</span><span className="sm:hidden">Back</span>
           </Button>
         }
       />
 
       {/* 2. SCROLLABLE CONTENT WITH CLEAN PADDING & MAX-WIDTH CONTAINER */}
-      <div className="flex-1 p-5 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto pb-16">
+      <div className="flex-1 p-3.5 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 max-w-[1600px] w-full mx-auto pb-16">
         {/* Summary Stats Row */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <div className="glass-card rounded-3xl p-5 sm:p-6 shadow-glass space-y-1.5">
             <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
               <span>ENGINEER LEVEL</span>

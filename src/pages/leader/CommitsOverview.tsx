@@ -86,7 +86,7 @@ export function CommitsOverview() {
         title="Commits Overview"
         subtitle="Track code commits, repository branch activity, and developer contributions by date"
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hidden md:flex flex-wrap items-center gap-2">
             {/* Quick date pill buttons */}
             <div className="glass-surface flex items-center gap-1 rounded-2xl p-1 shadow-glass">
               <button
@@ -145,7 +145,54 @@ export function CommitsOverview() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
+        {/* Mobile-only date selector */}
+        <div className="md:hidden glass-surface flex flex-wrap items-center justify-between gap-2 rounded-2xl p-1.5 shadow-glass">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setSelectedDate(shiftDate(selectedDate, -1))}
+              className="rounded-xl p-1.5 text-navy dark:text-white hover:bg-slate-500/10 transition-colors"
+              aria-label="Previous day"
+            >
+              <ChevronLeftIcon className="h-4 w-4" />
+            </button>
+            <SegmentedControl
+              size="sm"
+              options={[
+                { id: todayStr, label: 'Today' },
+                { id: yesterdayStr, label: 'Yesterday' }
+              ]}
+              value={selectedDate === todayStr ? todayStr : selectedDate === yesterdayStr ? yesterdayStr : ''}
+              onChange={(val) => {
+                if (val) setSelectedDate(val);
+              }}
+            />
+            <button
+              type="button"
+              disabled={isToday}
+              onClick={() => setSelectedDate(shiftDate(selectedDate, 1))}
+              className={`rounded-xl p-1.5 transition-colors ${
+                isToday ? 'text-slate-400 opacity-40 cursor-not-allowed' : 'text-navy dark:text-white hover:bg-slate-500/10'
+              }`}
+              aria-label="Next day"
+            >
+              <ChevronRightIcon className="h-4 w-4" />
+            </button>
+          </div>
+          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-navy dark:text-white cursor-pointer rounded-xl">
+            <CalendarIcon className="h-3.5 w-3.5 text-brand dark:text-indigo-400" aria-hidden="true" />
+            <input
+              type="date"
+              max={todayStr}
+              value={selectedDate}
+              onChange={(e) => {
+                if (e.target.value) setSelectedDate(e.target.value);
+              }}
+              className="bg-transparent text-xs font-bold text-navy dark:text-white outline-none cursor-pointer"
+            />
+          </label>
+        </div>
         <Banner
           tone={isToday ? 'green' : 'blue'}
           icon={<CheckCircle2Icon className="h-4 w-4" />}
@@ -156,7 +203,7 @@ export function CommitsOverview() {
             : `Showing recorded commits for ${formatDisplayDate(selectedDate)} — ${rawTeamCommits.length} commit${rawTeamCommits.length === 1 ? '' : 's'} across ${Object.keys(byDev).length} developer${Object.keys(byDev).length === 1 ? '' : 's'}.`}
         </Banner>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           <StatCard
             label={isToday ? 'Commits today' : 'Commits on date'}
             value={String(rawTeamCommits.length)}
@@ -185,20 +232,20 @@ export function CommitsOverview() {
 
         {/* Filter Toolbar for developer / search */}
         <div className="relative z-30 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
-            <div className="relative shrink-0">
+          <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap w-full sm:w-auto">
+            <div className="relative w-full sm:w-auto shrink-0">
               <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 placeholder="Search commit message, sha, branch..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="glass-input h-9 w-64 sm:w-80 rounded-xl py-2 pl-10 pr-4 text-xs font-medium text-navy dark:text-white placeholder:text-slate-400 shadow-glass focus:outline-none"
+                className="glass-input h-9 w-full sm:w-80 rounded-xl py-2 pl-10 pr-4 text-xs font-medium text-navy dark:text-white placeholder:text-slate-400 shadow-glass focus:outline-none"
               />
             </div>
 
             {developers.length > 0 && (
-              <div className="w-56 sm:w-64 shrink-0">
+              <div className="w-full sm:w-64 shrink-0">
                 <Select
                   size="md"
                   fullWidth

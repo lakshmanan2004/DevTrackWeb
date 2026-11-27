@@ -2273,9 +2273,36 @@ aside.glass-dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .galaxy-orbit-rotate,
   .radar-sweep-rotate,
   .animate-mission-cleared {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & SAFE-AREA RESPONSIVE TUNING (< 768px)
+   Preserves desktop Liquid Glass fidelity while optimizing mobile GPU & fit
+   ========================================================================== */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (max-width: 767px) {
+  :root,
+  :root.dark,
+  .dark {
+    --glass-blur: 18px;
+    --glass-radius: 20px;
+  }
+
+  .glass-modal {
+    max-height: 92dvh;
+    overflow-y: auto;
   }
 }
 

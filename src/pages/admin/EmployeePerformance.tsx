@@ -162,7 +162,7 @@ export function EmployeePerformance() {
         subtitle="Individual developer performance analysis, attendance, pending works resolution & graphs — read only"
       />
 
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         {/* INFO BANNER */}
         <Banner tone="grey" icon={<BarChart3Icon className="h-4 w-4 text-brand dark:text-indigo-400" />}>
           📊 Inspect detailed performance metrics, attendance/absence impact, pending work resolution rates, and team comparison graphs for any developer.
@@ -170,9 +170,9 @@ export function EmployeePerformance() {
 
         {/* TOP CONTROLS: SEARCH & DEVELOPER SELECTOR BAR */}
         <div className="glass-card relative z-20 rounded-3xl p-4 shadow-glass">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             {/* Search Input */}
-            <div className="relative flex-1 min-w-[240px]">
+            <div className="relative flex-1 w-full sm:w-auto sm:min-w-[240px]">
               <SearchIcon className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
@@ -183,9 +183,9 @@ export function EmployeePerformance() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               {/* Project Dropdown Filter */}
-              <div className="w-48">
+              <div className="w-full sm:w-48">
                 <Select
                   size="sm"
                   fullWidth
@@ -203,7 +203,7 @@ export function EmployeePerformance() {
               </div>
 
               {/* Developer Select Dropdown */}
-              <div className="w-56">
+              <div className="w-full sm:w-56">
                 <Select
                   size="sm"
                   fullWidth

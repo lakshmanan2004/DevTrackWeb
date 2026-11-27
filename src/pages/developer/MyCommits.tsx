@@ -18,7 +18,7 @@ import { api } from '../../api/client';
 
 function CommitRow({ commit }: { commit: Commit }) {
   return (
-    <li className="flex items-start gap-3.5 px-6 py-4 transition-colors hover:bg-white/40">
+    <li className="flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-3.5 px-4 sm:px-6 py-3.5 sm:py-4 transition-colors hover:bg-white/40">
       <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-2 ring-emerald-400/30" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-bold text-navy">{commit.message}</p>
@@ -33,14 +33,16 @@ function CommitRow({ commit }: { commit: Commit }) {
           <span>{commit.files} files</span>
         </p>
       </div>
-      {commit.url && (
-        <a href={commit.url} target="_blank" rel="noreferrer" className="shrink-0 text-xs font-bold text-brand hover:underline">
-          view
-        </a>
-      )}
-      <code className="shrink-0 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 px-2 py-1 font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/10">
-        {commit.sha}
-      </code>
+      <div className="flex items-center gap-2 shrink-0 ml-6 sm:ml-0">
+        {commit.url && (
+          <a href={commit.url} target="_blank" rel="noreferrer" className="shrink-0 text-xs font-bold text-brand hover:underline">
+            view
+          </a>
+        )}
+        <code className="shrink-0 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 px-2 py-1 font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/10">
+          {commit.sha}
+        </code>
+      </div>
     </li>
   );
 }
@@ -113,14 +115,14 @@ export function MyCommits() {
         title="My GitHub Commits"
         subtitle="Commit proof attached to your hourly logs"
         actions={
-          <span className="glass-surface inline-flex items-center gap-2 rounded-2xl border border-white/80 px-3.5 py-2 text-xs font-bold text-navy shadow-2xs">
-            <GithubIcon className="h-4 w-4 text-slate-500" aria-hidden="true" />
-            {user?.github || 'no github linked'}
+          <span className="glass-surface hidden sm:inline-flex items-center gap-2 rounded-2xl border border-white/80 px-3.5 py-2 text-xs font-bold text-navy shadow-2xs max-w-[200px] truncate">
+            <GithubIcon className="h-4 w-4 text-slate-500 shrink-0" aria-hidden="true" />
+            <span className="truncate">{user?.github || 'no github linked'}</span>
           </span>
         }
       />
 
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Banner
             tone="green"
@@ -130,7 +132,7 @@ export function MyCommits() {
           >
             Last commit: {lastSync} · commits appear in your team leader's overview instantly
           </Banner>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
             <label className="glass-surface inline-flex items-center gap-2 rounded-2xl border border-white/80 px-3.5 py-2.5 text-xs font-bold text-navy shadow-2xs">
               <CalendarIcon className="h-4 w-4 text-slate-400" aria-hidden="true" />
               Today
@@ -142,10 +144,10 @@ export function MyCommits() {
         </div>
 
         {showForm && (
-          <section className="glass-card rounded-3xl border border-white/80 p-6 sm:p-7 shadow-glass">
+          <section className="glass-card rounded-3xl border border-white/80 p-4 sm:p-6 lg:p-7 shadow-glass">
             <h2 className="text-sm font-black text-navy tracking-tight">Log a commit</h2>
             <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-              <div className="sm:col-span-2 flex gap-2">
+              <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2">
                 <input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}

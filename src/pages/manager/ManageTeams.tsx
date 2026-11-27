@@ -78,16 +78,16 @@ export function ManageTeams() {
         actions={
           <Button
             variant="purple"
-            size="md"
+            size="sm"
             onClick={() => setAssignModalOpen(true)}
-            icon={<PlusCircleIcon className="h-4.5 w-4.5" />}
+            icon={<PlusCircleIcon className="h-4 w-4" />}
           >
-            Assign Task to Developer
+            <span className="hidden sm:inline">Assign Task to Developer</span><span className="sm:hidden">Assign Task</span>
           </Button>
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         {toast && (
           <div className="flex items-center gap-2 rounded-xl bg-green-700 p-3 text-xs font-bold text-white shadow-md animate-in fade-in">
             {toast}
@@ -96,13 +96,13 @@ export function ManageTeams() {
 
         {/* PROJECT FILTER DROPDOWN */}
         <div className="relative z-30 flex flex-wrap items-center justify-between gap-4 glass-card rounded-2xl p-4 shadow-glass">
-          <div className="flex flex-wrap items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 dark:bg-brand/20 text-brand dark:text-sky-400">
+          <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 dark:bg-brand/20 text-brand dark:text-sky-400 shrink-0">
               <FolderIcon className="h-5 w-5" />
             </div>
-            <div>
+            <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="w-80">
+                <div className="w-full sm:w-80">
                   <Select
                     size="md"
                     fullWidth

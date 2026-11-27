@@ -74,7 +74,7 @@ export function LeaderProjects() {
         subtitle={`Projects supervised by ${user?.name || 'you'} (Team Leader) — inspect milestones, modules & developer submissions`}
       />
 
-      <div className="flex-1 space-y-6 p-6 sm:p-8">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         {/* TOP SUMMARY STATS */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="glass-card independent-card rounded-2xl p-4 shadow-glass">
@@ -135,7 +135,7 @@ export function LeaderProjects() {
             return (
               <article
                 key={proj.id}
-                className={`glass-card project-container-card rounded-3xl p-6 sm:p-7 space-y-5 border ${
+                className={`glass-card project-container-card rounded-3xl p-4 sm:p-6 lg:p-7 space-y-5 border ${
                   isInspectOpen ? 'ring-2 ring-blue-500/30 border-blue-500/40' : ''
                 }`}
               >

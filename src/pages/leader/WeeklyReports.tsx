@@ -40,7 +40,7 @@ export function WeeklyReports() {
         }
         actions={
           <div className="flex items-center gap-2.5">
-            <div className="w-48 sm:w-56">
+            <div className="hidden md:block w-48 sm:w-56">
               <Select
                 size="sm"
                 fullWidth
@@ -57,7 +57,7 @@ export function WeeklyReports() {
               />
             </div>
             {developer && (
-              <div className="w-36">
+              <div className="hidden md:block w-36">
                 <Select
                   size="sm"
                   fullWidth
@@ -78,13 +78,48 @@ export function WeeklyReports() {
               onClick={() => setExportModalOpen(true)}
               icon={<DownloadIcon className="h-4 w-4 text-blue-600 dark:text-sky-400" />}
             >
-              Export Timesheet
+              <span className="hidden sm:inline">Export Timesheet</span><span className="sm:hidden">Export</span>
             </Button>
           </div>
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
+        {/* Mobile-only Developer & Week filter controls */}
+        <div className="md:hidden flex flex-col sm:flex-row gap-2.5">
+          <div className="w-full">
+            <Select
+              size="sm"
+              fullWidth
+              value={developer}
+              onChange={(val) => setDeveloper(val)}
+              placeholder="Select Developer"
+              icon={<UserIcon className="h-3.5 w-3.5" />}
+              options={developers.map((dev: any) => ({
+                value: dev.id,
+                label: dev.name,
+                badge: dev.role || 'Developer'
+              }))}
+              searchable
+            />
+          </div>
+          {developer && (
+            <div className="w-full">
+              <Select
+                size="sm"
+                fullWidth
+                value={week}
+                onChange={(val) => setWeek(Number(val))}
+                icon={<CalendarIcon className="h-3.5 w-3.5" />}
+                options={[
+                  { value: 0, label: 'This week' },
+                  { value: 1, label: 'Last week' },
+                  { value: 2, label: '2 weeks ago' }
+                ]}
+              />
+            </div>
+          )}
+        </div>
         {!developer ? (
           <div className="glass-card rounded-3xl p-12 sm:p-16 text-center shadow-glass flex flex-col items-center justify-center space-y-4 max-w-2xl mx-auto my-8">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500 ring-1 ring-blue-500/20">
@@ -128,7 +163,7 @@ export function WeeklyReports() {
                   aria-hidden="true"
                 />
 
-                <ul className="flex h-full items-end gap-6">
+                <ul className="flex h-full items-end gap-2 sm:gap-6">
                   {weeklyRows.map((row: any) => {
                     const below = row.hours < TARGET;
                     return (

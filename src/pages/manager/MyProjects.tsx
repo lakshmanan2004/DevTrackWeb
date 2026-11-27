@@ -121,28 +121,29 @@ export function MyProjects() {
         title="My Projects"
         subtitle={`${user?.name} · Project Manager`}
         actions={
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button
               size="sm"
               variant="outline"
               onClick={() => setExportModalOpen(true)}
               icon={<DownloadIcon className="h-4 w-4 text-blue-600 dark:text-sky-400" />}
             >
-              Export Timesheet
+              <span className="hidden sm:inline">Export Timesheet</span><span className="sm:hidden">Export</span>
             </Button>
             <Link to="/manager/create">
               <Button
+                size="sm"
                 icon={<PlusIcon className="h-4 w-4" />}
                 className="btn-glass-primary !from-indigo-600 !to-violet-600 text-white font-bold border-none"
               >
-                Create New Project
+                <span className="hidden sm:inline">Create New Project</span><span className="sm:hidden">New</span>
               </Button>
             </Link>
           </div>
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <dl className="flex flex-wrap gap-3">
             {summary.map((item) => {

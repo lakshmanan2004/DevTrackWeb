@@ -101,7 +101,7 @@ export function DeveloperAlerts() {
         }
       />
 
-      <div className="flex-1 space-y-6 p-6 sm:p-8">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         <FilterPills
           ariaLabel="Filter alerts"
           value={filter}
@@ -121,11 +121,11 @@ export function DeveloperAlerts() {
             return (
               <li
                 key={alert.id}
-                className={`glass-card-interactive flex flex-wrap items-center justify-between gap-5 rounded-3xl p-5 ${
+                className={`glass-card-interactive flex flex-wrap items-center justify-between gap-3.5 sm:gap-5 rounded-3xl p-4 sm:p-5 ${
                   meta.accentBorder
                 }`}
               >
-                <div className="flex items-start gap-4 flex-1 min-w-[280px]">
+                <div className="flex items-start gap-3.5 sm:gap-4 flex-1 min-w-0">
                   <span
                     className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${
                       alert.unread ? meta.iconWrap : meta.seenIconWrap

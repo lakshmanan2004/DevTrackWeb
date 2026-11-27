@@ -28,7 +28,7 @@ export function MyProjects() {
         subtitle={`Projects assigned to ${user?.name || 'you'} (${user?.teamName || 'Team'})`}
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         <Banner tone="blue" icon={<FolderKanbanIcon className="h-4 w-4" />}>
           Below are the projects you are actively involved in. All work logs, commits, and daily goals automatically link to your assigned project.
         </Banner>
@@ -37,7 +37,7 @@ export function MyProjects() {
           {projects.map((proj: any) => (
             <article
               key={proj.id}
-              className={`glass-card project-container-card rounded-3xl p-6 space-y-5 ${
+              className={`glass-card project-container-card rounded-3xl p-4 sm:p-6 space-y-5 ${
                 proj.status === 'completed'
                   ? 'glass-emerald border-emerald-500/30'
                   : proj.health === 'Behind'
@@ -48,9 +48,9 @@ export function MyProjects() {
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-4">
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <h2 className="text-xl font-bold text-navy dark:text-white">{proj.name}</h2>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-lg sm:text-xl font-bold text-navy dark:text-white break-words">{proj.name}</h2>
                     <Badge tone={proj.status === 'completed' ? 'green' : 'blue'}>
                       {proj.status.toUpperCase()}
                     </Badge>

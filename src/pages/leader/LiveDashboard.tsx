@@ -133,7 +133,7 @@ export function LiveDashboard() {
                 title="Orbital Command Deck Radar view"
               >
                 <RadioIcon className="h-3.5 w-3.5" />
-                <span className="hidden xs:inline">Radar Deck</span>
+                <span className="hidden sm:inline">Radar Deck</span>
               </button>
               <button
                 type="button"
@@ -146,7 +146,7 @@ export function LiveDashboard() {
                 title="Hide Radar and view Developer Cards only"
               >
                 <UsersIcon className="h-3.5 w-3.5" />
-                <span className="hidden xs:inline">Cards</span>
+                <span className="hidden sm:inline">Cards</span>
               </button>
             </div>
             <Button

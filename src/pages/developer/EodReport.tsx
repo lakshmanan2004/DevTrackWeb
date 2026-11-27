@@ -89,7 +89,7 @@ export function EodReport() {
     <>
       <PageHeader title="End of Day Report" subtitle={`${dateLabel} · ${user?.teamName || ''} · ${user?.projectName || ''}`} />
 
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         <Banner
           tone={alreadySubmitted ? 'green' : isAfter345 ? 'blue' : 'yellow'}
           icon={<AlarmClockIcon className="h-4 w-4" />}
@@ -131,14 +131,14 @@ export function EodReport() {
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
           <form
-            className="glass-card space-y-5 rounded-3xl border border-white/80 p-6 sm:p-7 shadow-glass"
+            className="glass-card space-y-5 rounded-3xl border border-white/80 p-4 sm:p-6 lg:p-7 shadow-glass"
             onSubmit={(e) => {
               e.preventDefault();
               if (!alreadySubmitted) submit();
             }}
           >
             <div>
-              <div className="flex items-center justify-between mb-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <label htmlFor="eod-summary" className="block text-xs font-bold text-navy">
                   Day Summary <span className="text-red-500">*</span>
                 </label>

@@ -90,7 +90,7 @@ export function ManagerAlerts() {
         title="Developer Idle Alerts"
         subtitle="Real-time activity monitoring & alerts for your projects"
         actions={
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {unreadCount > 0 && (
               <Button
                 variant="secondary"
@@ -98,7 +98,7 @@ export function ManagerAlerts() {
                 onClick={handleMarkAllRead}
                 icon={<CheckCheckIcon className="h-3.5 w-3.5 text-brand dark:text-indigo-400" />}
               >
-                Mark All as Read
+                <span className="hidden sm:inline">Mark All as Read</span><span className="sm:hidden">Read All</span>
               </Button>
             )}
             {alerts.length > 0 && (
@@ -108,10 +108,10 @@ export function ManagerAlerts() {
                 onClick={handleClearAll}
                 icon={<Trash2Icon className="h-3.5 w-3.5 text-rose-500" />}
               >
-                Clear All
+                <span className="hidden sm:inline">Clear All</span><span className="sm:hidden">Clear</span>
               </Button>
             )}
-            <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-500/20 px-3.5 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 shadow-2xs">
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-500/20 px-3.5 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 shadow-2xs">
               <BellIcon className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
               {unreadCount} Active Alerts
             </span>
@@ -119,7 +119,7 @@ export function ManagerAlerts() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         <Banner tone="yellow" icon={<AlertTriangleIcon className="h-4 w-4 text-amber-500" />}>
           Automated session heartbeats detect when developers are idle or miss check-ins. You can ping developers or assign tasks directly — they receive it instantly.
         </Banner>

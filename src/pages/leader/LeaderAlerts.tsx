@@ -163,7 +163,7 @@ export function LeaderAlerts() {
         title="Alerts"
         subtitle="Monitor missed check-ins, delayed submissions, and actionable developer alerts"
         actions={
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {unread > 0 && (
               <Button
                 variant="secondary"
@@ -171,7 +171,7 @@ export function LeaderAlerts() {
                 onClick={handleMarkAllRead}
                 icon={<CheckCheckIcon className="h-3.5 w-3.5 text-brand dark:text-indigo-400" />}
               >
-                Mark All as Read
+                <span className="hidden sm:inline">Mark All as Read</span><span className="sm:hidden">Read All</span>
               </Button>
             )}
             {leaderAlerts.length > 0 && (
@@ -181,10 +181,10 @@ export function LeaderAlerts() {
                 onClick={handleClearAll}
                 icon={<Trash2Icon className="h-3.5 w-3.5 text-rose-500" />}
               >
-                Clear All
+                <span className="hidden sm:inline">Clear All</span><span className="sm:hidden">Clear</span>
               </Button>
             )}
-            <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 dark:bg-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-500/30 shadow-2xs">
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full bg-rose-50 dark:bg-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-500/30 shadow-2xs">
               <BellIcon className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
               {unread} unread
             </span>
@@ -192,7 +192,7 @@ export function LeaderAlerts() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         <Banner tone="red" icon={<BotIcon className="h-4 w-4" />}>
           All alerts are auto-generated. The server checks every hour for missed logs, flags batch
           submissions and monitors EOD reports — pushed to this page in real time.

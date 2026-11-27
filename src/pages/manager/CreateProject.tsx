@@ -111,9 +111,9 @@ export function CreateProject() {
     <>
       <PageHeader title="Create New Project" subtitle="Project details, team assignment & weighted modules" />
 
-      <div className="flex-1 p-6">
-        <div className="max-w-4xl space-y-6">
-          <section className="glass-card rounded-3xl border border-white/80 p-6 sm:p-7 shadow-glass">
+      <div className="flex-1 p-3.5 sm:p-6 lg:p-8">
+        <div className="max-w-4xl space-y-5 sm:space-y-6">
+          <section className="glass-card rounded-3xl border border-white/80 p-4 sm:p-6 lg:p-7 shadow-glass">
             <h2 className="text-sm font-black text-navy tracking-tight">1 · Project Details</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">

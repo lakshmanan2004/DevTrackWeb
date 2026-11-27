@@ -95,8 +95,8 @@ export function ProjectOverview() {
           ? `${selectedProject.team} · Led by ${selectedProject.leader} · Managed by ${selectedProject.manager} · Started ${selectedProject.started}`
           : 'Select a project to inspect delivery metrics, module breakdown, and weekly progress'}
         actions={
-          <div className="flex items-center gap-3">
-            <div className="w-64">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden md:block w-64">
               <Select
                 size="sm"
                 fullWidth
@@ -117,7 +117,7 @@ export function ProjectOverview() {
               <button
                 type="button"
                 onClick={() => handleSelectProject('')}
-                className="rounded-xl border border-hairline dark:border-white/10 bg-white/70 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-slate-200 transition-colors shadow-2xs cursor-pointer"
+                className="hidden md:inline-flex rounded-xl border border-hairline dark:border-white/10 bg-white/70 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-slate-200 transition-colors shadow-2xs cursor-pointer"
               >
                 Clear
               </button>
@@ -130,7 +130,7 @@ export function ProjectOverview() {
               className="!bg-gradient-to-r !from-indigo-600/10 !to-purple-600/10 hover:!from-indigo-600/20 hover:!to-purple-600/20 !border-purple-500/30 text-purple-700 dark:text-purple-300 font-bold"
               icon={<SparklesIcon className="h-4 w-4 text-purple-600 dark:text-purple-400" />}
             >
-              AI Executive Digest
+              <span className="hidden sm:inline">AI Executive </span>Digest
             </Button>
 
             <Button
@@ -139,7 +139,7 @@ export function ProjectOverview() {
               onClick={() => setExportModalOpen(true)}
               icon={<DownloadIcon className="h-4 w-4 text-blue-600 dark:text-sky-400" />}
             >
-              Export Timesheet
+              <span className="hidden sm:inline">Export Timesheet</span><span className="sm:hidden">Export</span>
             </Button>
 
             {selectedProject && (
@@ -150,14 +150,47 @@ export function ProjectOverview() {
                 onClick={() => setCloseModalOpen(true)}
                 icon={selectedProject.status === 'completed' ? <TrophyIcon className="h-4 w-4 text-emerald-600" /> : <CheckCircle2Icon className="h-4 w-4" />}
               >
-                {selectedProject.status === 'completed' ? 'Project Completed (Manage)' : 'Close Project'}
+                <span className="hidden sm:inline">
+                  {selectedProject.status === 'completed' ? 'Project Completed (Manage)' : 'Close Project'}
+                </span>
+                <span className="sm:hidden">
+                  {selectedProject.status === 'completed' ? 'Manage' : 'Close'}
+                </span>
               </Button>
             )}
           </div>
         }
       />
 
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
+        {/* Mobile-only Project Selector */}
+        <div className="md:hidden flex items-center gap-2">
+          <div className="flex-1">
+            <Select
+              size="sm"
+              fullWidth
+              value={activeId}
+              onChange={(val) => handleSelectProject(val)}
+              placeholder="— Select a Project —"
+              icon={<FolderKanbanIcon className="h-3.5 w-3.5" />}
+              options={projects.map((proj: any) => ({
+                value: proj.id,
+                label: proj.name,
+                badge: `${proj.progress}% · ${proj.health}`
+              }))}
+              searchable
+            />
+          </div>
+          {activeId && projects.length > 1 && (
+            <button
+              type="button"
+              onClick={() => handleSelectProject('')}
+              className="rounded-xl border border-hairline dark:border-white/10 bg-white/70 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-slate-200 cursor-pointer shrink-0"
+            >
+              Clear
+            </button>
+          )}
+        </div>
         <Banner tone="blue" icon={<InfoIcon className="h-4 w-4" />}>
           All project metrics and progress percentages are computed live from team leader completed modules.
         </Banner>

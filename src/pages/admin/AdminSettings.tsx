@@ -219,11 +219,11 @@ export function AdminSettings() {
     <>
       <PageHeader title="System Settings" subtitle="Applies to every team and project in DevTrack — saved to the server" />
 
-      <div className="flex-1 p-6">
+      <div className="flex-1 p-3.5 sm:p-6 lg:p-8">
         <div className="max-w-5xl space-y-5">
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Organization & Workspace Profile */}
-            <section className="glass-card rounded-3xl p-6 shadow-glass lg:col-span-2">
+            <section className="glass-card rounded-3xl p-4 sm:p-6 shadow-glass lg:col-span-2">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/50 dark:border-white/5 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
