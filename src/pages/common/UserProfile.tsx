@@ -206,13 +206,13 @@ export function UserProfile() {
       />
 
       <div className="flex-1 p-3.5 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 max-w-7xl w-full mx-auto min-w-0">
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start w-full min-w-0">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6 items-start w-full min-w-0">
           {/* ========================================================================= */}
           {/* LEFT COLUMN: USER OVERVIEW CARD & SECURITY                                */}
           {/* ========================================================================= */}
-          <div className="w-full xl:col-span-4 space-y-6 min-w-0">
+          <div className="w-full xl:col-span-4 space-y-4 sm:space-y-6 min-w-0">
             {/* USER IDENTITY CARD */}
-            <div className="glass-card rounded-2xl p-6 text-center">
+            <div className="glass-card rounded-2xl p-4 sm:p-6 text-center">
               <div className="flex flex-col items-center">
                 <div className="inline-block rounded-full ring-4 ring-white/30 dark:ring-white/10 shadow-lg">
                   <Avatar initials={user?.initials || '··'} size="lg" tone={roleTones[role]} />
@@ -353,10 +353,10 @@ export function UserProfile() {
                   </div>
 
                   {/* Lite Mode (Performance: Disables Blur & Canvas for 60fps on low-power devices) */}
-                  <div className="list-row px-3 -mx-3 flex items-center justify-between gap-4 py-2 border-t border-white/10 dark:border-white/5">
-                    <span className="flex items-center gap-2 text-slate-500 dark:text-slate-400 shrink-0 font-medium">
+                  <div className="list-row px-3 -mx-3 flex items-center justify-between gap-3 py-2 border-t border-white/10 dark:border-white/5">
+                    <span className="flex items-center gap-2 text-slate-500 dark:text-slate-400 min-w-0 flex-1 font-medium">
                       <ZapIcon className="h-4 w-4 text-emerald-500 shrink-0" />
-                      <div>
+                      <div className="min-w-0">
                         <span>Lite Mode</span>
                         <p className="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Disables blur &amp; starfield for ultra-low power</p>
                       </div>
@@ -506,9 +506,9 @@ export function UserProfile() {
           {/* ========================================================================= */}
           {/* RIGHT COLUMN: PROFILE EDIT & ROLE-SPECIFIC WORKSPACE DETAILS              */}
           {/* ========================================================================= */}
-          <div className="w-full xl:col-span-8 space-y-6 min-w-0">
+          <div className="w-full xl:col-span-8 space-y-4 sm:space-y-6 min-w-0">
             {/* PROFILE EDIT FORM */}
-            <div className="glass-card rounded-2xl p-6">
+            <div className="glass-card rounded-2xl p-4 sm:p-6">
               <div className="flex items-center justify-between border-b border-white/20 dark:border-white/10 pb-3">
                 <div className="flex items-center gap-2">
                   <UserIcon className="h-4 w-4 text-blue-500" />

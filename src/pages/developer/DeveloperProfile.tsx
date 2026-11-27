@@ -149,12 +149,12 @@ export function DeveloperProfile() {
       />
 
       <div className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto min-w-0">
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start w-full min-w-0">
-          <aside className="w-full xl:col-span-4 space-y-6 min-w-0">
-            <section className="glass-card rounded-3xl p-5 text-center shadow-glass">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6 items-start w-full min-w-0">
+          <aside className="w-full xl:col-span-4 space-y-4 sm:space-y-6 min-w-0">
+            <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 text-center shadow-glass">
               <Avatar initials={user?.initials || '··'} size="lg" className="mx-auto" />
-              <h2 className="mt-3 text-xl font-bold text-navy dark:text-white">{user?.name}</h2>
-              <div className="mt-2 flex items-center justify-center gap-2">
+              <h2 className="mt-3 text-lg sm:text-xl font-bold text-navy dark:text-white break-words">{user?.name}</h2>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
                 <Badge tone="blue">Developer</Badge>
                 <Badge tone="grey">{user?.teamName}</Badge>
                 <button
@@ -240,8 +240,8 @@ export function DeveloperProfile() {
             </section>
           </aside>
 
-          <div className="w-full xl:col-span-8 space-y-6 min-w-0">
-            <section className="glass-card rounded-3xl p-6 shadow-glass">
+          <div className="w-full xl:col-span-8 space-y-4 sm:space-y-6 min-w-0">
+            <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-glass">
               <h2 className="text-sm font-bold text-navy dark:text-white">Account Settings</h2>
               <form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); saveProfile(); }}>
                 <div>
@@ -331,10 +331,10 @@ export function DeveloperProfile() {
                   </label>
                   
                   {/* Wallpaper Theme */}
-                  <div className="list-row px-3 -mx-3 glass-surface flex items-center justify-between rounded-2xl p-3.5">
-                    <div>
+                  <div className="list-row px-3 -mx-3 glass-surface flex flex-wrap items-center justify-between gap-2.5 rounded-2xl p-3 sm:p-3.5">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <ImageIcon className="h-3.5 w-3.5 text-purple-500" />
+                        <ImageIcon className="h-3.5 w-3.5 text-purple-500 shrink-0" />
                         Wallpaper Theme
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">Choose scenic liquid glass wallpapers (Dark Forest, Sakura Bloom, Palm Shore, etc.)</p>
@@ -342,7 +342,7 @@ export function DeveloperProfile() {
                     <button
                       type="button"
                       onClick={openWallpaperModal}
-                      className="glass-surface inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-blue-500 dark:text-blue-400 hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer shadow-sm"
+                      className="glass-surface inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-blue-500 dark:text-blue-400 hover:-translate-y-0.5 active:translate-y-0 transition-transform cursor-pointer shadow-sm shrink-0"
                     >
                       <PaletteIcon className="h-3.5 w-3.5" />
                       <span>Choose Wallpaper</span>
@@ -350,10 +350,10 @@ export function DeveloperProfile() {
                   </div>
 
                   {/* Appearance Mode */}
-                  <div className="list-row px-3 -mx-3 glass-surface flex items-center justify-between rounded-2xl p-3.5">
-                    <div>
+                  <div className="list-row px-3 -mx-3 glass-surface flex flex-wrap items-center justify-between gap-2.5 rounded-2xl p-3 sm:p-3.5">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <SparklesIcon className="h-3.5 w-3.5 text-amber-500" />
+                        <SparklesIcon className="h-3.5 w-3.5 text-amber-500 shrink-0" />
                         Appearance Mode
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">Choose between Liquid Glass Light and Midnight Dark modes</p>
@@ -362,10 +362,10 @@ export function DeveloperProfile() {
                   </div>
 
                   {/* Lite Mode Toggle */}
-                  <div className="list-row px-3 -mx-3 glass-surface flex items-center justify-between rounded-2xl p-3.5">
-                    <div>
+                  <div className="list-row px-3 -mx-3 glass-surface flex items-center justify-between gap-3 rounded-2xl p-3 sm:p-3.5">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <ZapIcon className="h-3.5 w-3.5 text-emerald-500" />
+                        <ZapIcon className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
                         Lite Mode
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">Disables blur, starfield, and heavy animations for maximum 60fps</p>
@@ -436,31 +436,31 @@ export function DeveloperProfile() {
 
             <ConnectedDevicesSection />
 
-            <section className="glass-card rounded-3xl p-6 shadow-glass">
+            <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-glass">
               <h2 className="border-b border-hairline pb-3 text-sm font-bold text-navy dark:text-white">
                 Recent Activity
               </h2>
               <div className="overflow-x-auto relative z-10 w-full">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-hairline text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
-                    <th scope="col" className="px-5 py-2.5 font-bold">Time</th>
-                    <th scope="col" className="px-3 py-2.5 font-bold">Task</th>
-                    <th scope="col" className="px-3 py-2.5 font-bold">Status</th>
-                    <th scope="col" className="px-5 py-2.5 text-right font-bold">Review</th>
+                  <tr className="border-b border-hairline text-[11px] sm:text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300 font-bold">
+                    <th scope="col" className="px-2.5 sm:px-5 py-2 sm:py-2.5 font-bold">Time</th>
+                    <th scope="col" className="px-2 sm:px-3 py-2 sm:py-2.5 font-bold">Task</th>
+                    <th scope="col" className="px-2 sm:px-3 py-2 sm:py-2.5 font-bold">Status</th>
+                    <th scope="col" className="px-2.5 sm:px-5 py-2 sm:py-2.5 text-right font-bold">Review</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-hairline">
                   {recentActivity.map((row: any, index: number) => (
                     <tr key={`${row.task}-${index}`} className="transition-colors">
-                      <td className="whitespace-nowrap px-5 py-3 text-slate-700 dark:text-slate-300 font-semibold">{row.date}</td>
-                      <td className="px-3 py-3 font-semibold text-navy dark:text-white break-words">{formatLogTitle(row.task, row.description)}</td>
-                      <td className="px-3 py-3">
+                      <td className="whitespace-nowrap px-2.5 sm:px-5 py-2.5 sm:py-3 text-slate-700 dark:text-slate-300 font-semibold">{row.date}</td>
+                      <td className="px-2 sm:px-3 py-2.5 sm:py-3 font-semibold text-navy dark:text-white break-words min-w-[120px]">{formatLogTitle(row.task, row.description)}</td>
+                      <td className="px-2 sm:px-3 py-2.5 sm:py-3">
                         <TaskStatusBadge status={row.status} />
                       </td>
-                      <td className="px-5 py-3 text-right">
+                      <td className="px-2.5 sm:px-5 py-2.5 sm:py-3 text-right">
                         <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold shadow-xs ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-bold shadow-xs ${
                             row.onTime
                               ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30'
                               : 'bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-500/40'
@@ -473,7 +473,7 @@ export function DeveloperProfile() {
                   ))}
                   {recentActivity.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="px-5 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                      <td colSpan={4} className="px-4 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
                         No activity yet today.
                       </td>
                     </tr>
@@ -483,10 +483,10 @@ export function DeveloperProfile() {
               </div>
             </section>
 
-            <section className="glass-card rounded-3xl p-6 shadow-glass">
+            <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-glass">
               <h2 className="text-sm font-bold text-navy dark:text-white">GitHub Integration</h2>
 
-              <div className="mt-3 flex gap-2.5 rounded-2xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/90 dark:bg-emerald-950/60 px-4 py-3 shadow-xs ring-1 ring-emerald-500/15">
+              <div className="mt-3 flex gap-2.5 rounded-2xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/90 dark:bg-emerald-950/60 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-xs ring-1 ring-emerald-500/15">
                 <LinkIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <p className="text-xs leading-relaxed text-emerald-950 dark:text-emerald-100 font-semibold">
                   Save your GitHub username to attach commit links to your work logs
@@ -494,14 +494,14 @@ export function DeveloperProfile() {
               </div>
 
               {user?.github ? (
-                <div className="glass-surface mt-4 flex flex-wrap items-center gap-4 rounded-2xl p-4">
+                <div className="glass-surface mt-3.5 flex flex-wrap items-center gap-3 sm:gap-4 rounded-2xl p-3.5 sm:p-4">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl glass-card shadow-glass">
                     <GithubIcon className="h-4 w-4 text-navy dark:text-white" aria-hidden="true" />
                   </span>
-                  <div className="min-w-[180px] flex-1">
-                    <p className="inline-flex items-center gap-1.5 text-sm font-bold text-navy dark:text-white">
-                      <CheckCircle2Icon className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-                      Connected as https://github.com/{user.github}
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-start gap-1.5 text-xs sm:text-sm font-bold text-navy dark:text-white break-all">
+                      <CheckCircle2Icon className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>Connected as https://github.com/{user.github}</span>
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Change it any time from Account Settings above.</p>
                   </div>
@@ -512,18 +512,18 @@ export function DeveloperProfile() {
                       setGithub('');
                       refresh();
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-rose-500 dark:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-rose-500 dark:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all cursor-pointer shrink-0"
                   >
                     <XCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     Disconnect
                   </button>
                 </div>
               ) : (
-                <div className="glass-surface mt-4 flex flex-wrap items-center gap-4 rounded-2xl p-4">
+                <div className="glass-surface mt-3.5 flex flex-wrap items-center gap-3 sm:gap-4 rounded-2xl p-3.5 sm:p-4">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl glass-card shadow-glass">
                     <GithubIcon className="h-4 w-4 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                   </span>
-                  <div className="min-w-[180px] flex-1">
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-slate-500 dark:text-slate-400">Not connected</p>
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                       Enter your GitHub username in Account Settings and hit Save Changes.

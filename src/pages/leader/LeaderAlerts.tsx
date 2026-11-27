@@ -220,7 +220,7 @@ export function LeaderAlerts() {
           />
         </div>
 
-        <ul className="space-y-4">
+        <ul className="space-y-2.5 sm:space-y-4">
           {visible.map((alert: LeaderAlert) => {
             const isUnread = alert.unread;
             const sevKey = alert.category === 'EOD Missing' ? 'eod' : alert.severity || 'warning';
@@ -232,15 +232,15 @@ export function LeaderAlerts() {
             return (
               <li
                 key={alert.id}
-                className={`glass-card-interactive rounded-3xl p-5 ${accentBorder}`}
+                className={`glass-card-interactive rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 ${accentBorder}`}
               >
-                <div className="flex flex-wrap items-start gap-4">
+                <div className="flex items-start gap-3 sm:gap-4">
                   <span
-                    className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${iconStyle}`}
+                    className={`inline-flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl shadow-xs ${iconStyle}`}
                   >
                     {categoryIcon[alert.category] || <SirenIcon className="h-5 w-5" />}
                   </span>
-                  <div className="min-w-[220px] flex-1">
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <h2 className="text-sm sm:text-base font-bold text-slate-950 dark:text-white tracking-tight leading-snug">{alert.title}</h2>

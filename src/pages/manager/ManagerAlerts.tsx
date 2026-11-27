@@ -142,7 +142,7 @@ export function ManagerAlerts() {
           ]}
         />
 
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           {filteredAlerts.map((alert: any) => {
             const isUnread = alert.unread;
             const isIdle = alert.category === 'Idle';
@@ -160,15 +160,15 @@ export function ManagerAlerts() {
             return (
               <div
                 key={alert.id}
-                className={`glass-card-interactive rounded-3xl p-5 ${accentBorder}`}
+                className={`glass-card-interactive rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 ${accentBorder}`}
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${iconStyle}`}>
+                <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <div className={`inline-flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl shadow-xs ${iconStyle}`}>
                       <UserXIcon className="h-5 w-5" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <h3 className="text-sm sm:text-base font-bold text-slate-950 dark:text-white tracking-tight leading-snug">{alert.who} — {alert.category}</h3>
                         <Badge tone={isIdle ? 'amber' : 'red'}>
                           {isIdle ? `Idle ${alert.idleTime}` : 'Critical'}

@@ -144,12 +144,12 @@ export function WorkLogs() {
             />
           </label>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 glass-card rounded-2xl px-5 py-4 shadow-glass">
-          <p className="text-sm font-bold text-navy dark:text-white">{dateLabel}</p>
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-2 glass-card rounded-2xl px-3.5 py-3 sm:px-5 sm:py-4 shadow-glass">
+          <p className="text-xs sm:text-sm font-bold text-navy dark:text-white">{dateLabel}</p>
           {loading ? (
-            <p className="text-sm text-gray-500 dark:text-slate-400">Loading logs…</p>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400">Loading logs…</p>
           ) : (
-            <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-slate-300">
+            <dl className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-xs sm:text-sm text-gray-600 dark:text-slate-300">
               <span>
                 <dt className="inline font-semibold text-navy dark:text-white">{todayLogs.length}</dt>{' '}
                 <dd className="inline">logs</dd>
@@ -170,7 +170,7 @@ export function WorkLogs() {
               )}
               <span>
                 <dt className="inline font-bold text-amber-600 dark:text-amber-400">{counts.changes_requested}</dt>{' '}
-                <dd className="inline font-medium text-amber-900 dark:text-amber-200">targeted feedback notes</dd>
+                <dd className="inline font-medium text-amber-900 dark:text-amber-200">feedback notes</dd>
               </span>
             </dl>
           )}
@@ -180,6 +180,7 @@ export function WorkLogs() {
           ariaLabel="Filter logs by status"
           value={filter}
           onChange={setFilter}
+          size="sm"
           options={[
             { id: 'all', label: 'All', count: counts.all },
             { id: 'changes_requested', label: 'Changes Requested', count: counts.changes_requested },
@@ -189,13 +190,13 @@ export function WorkLogs() {
           ]}
         />
 
-        <div className="space-y-4">
+        <div className="space-y-2.5 sm:space-y-4">
           {visible.map((log: any) => {
             const isLate = isLogLate(log);
             return (
             <article
               key={log.id}
-              className={`glass-card rounded-2xl p-5 shadow-glass transition-all ${
+              className={`glass-card rounded-2xl p-3.5 sm:p-5 shadow-glass transition-all ${
                 isLate || log.review === 'changes_requested'
                   ? 'glass-amber border-l-4 !border-l-amber-500'
                   : log.status === 'blocked' || log.review === 'rejected'
@@ -205,10 +206,10 @@ export function WorkLogs() {
                   : 'glass-blue border-l-4 !border-l-brand'
               }`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
                   <span
-                    className={`rounded-md px-2 py-1 text-xs font-bold tabular-nums ${
+                    className={`rounded-md px-2 py-0.5 sm:py-1 text-[11px] sm:text-xs font-bold tabular-nums ${
                       log.status === 'blocked'
                         ? 'bg-danger-soft text-danger'
                         : 'bg-ok-soft text-green-700 dark:bg-emerald-950/50 dark:text-emerald-300'
@@ -216,20 +217,20 @@ export function WorkLogs() {
                   >
                     {log.date ? `📅 ${log.date} · ${log.hourLabel}` : log.hourLabel}
                   </span>
-                  <h2 className="text-sm font-bold text-navy dark:text-white">{formatLogTitle(log.task, log.description)}</h2>
+                  <h2 className="text-xs sm:text-sm font-bold text-navy dark:text-white break-words">{formatLogTitle(log.task, log.description)}</h2>
                   {isLate && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-white px-2.5 py-0.5 text-[10px] font-extrabold shadow-xs uppercase tracking-wide">
-                      ⚠️ Late Submission
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 text-white px-2 py-0.5 text-[10px] font-extrabold shadow-xs uppercase tracking-wide">
+                      ⚠️ Late
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <TaskStatusBadge status={log.status} />
-                  <span className="text-xs text-gray-500 dark:text-slate-400">{log.submittedAt}</span>
+                  <span className="text-[11px] sm:text-xs text-gray-500 dark:text-slate-400 tabular-nums">{log.submittedAt}</span>
                 </div>
               </div>
 
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-200">{log.description}</p>
+              <p className="mt-2 sm:mt-3 max-w-3xl text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200 line-clamp-4 sm:line-clamp-none break-words">{log.description}</p>
 
               {/* Team Leader Targeted Feedback */}
               {log.targetedFeedback && log.targetedFeedback.length > 0 && (
@@ -313,7 +314,7 @@ export function WorkLogs() {
                 </div>
               )}
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline dark:border-white/10 pt-3 text-xs text-gray-500 dark:text-slate-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-1.5 border-t border-hairline dark:border-white/10 pt-2.5 sm:pt-3 text-[11px] sm:text-xs text-gray-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <PaperclipIcon className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                   {log.attachmentUrl ? (
@@ -398,10 +399,13 @@ export function WorkLogs() {
             </article>
           );})} 
           {!loading && visible.length === 0 && (
-            <div className="glass-card rounded-2xl border-dashed border-gray-300 dark:border-white/10 p-12 text-center">
-              <p className="text-base font-bold text-navy dark:text-white">{date === todayStr ? "No logs yet, start today's mission" : "No logs for this date"}</p>
-              <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">{date === todayStr ? "Complete your active sprint check-in to start gaining engineering XP and maintain your daily streak." : "Submit a work block check-in from your dashboard or click below."}</p>
-              <div className="mt-4 flex justify-center">
+            <div className="glass-card rounded-2xl border-dashed border-gray-300 dark:border-white/10 p-6 sm:p-10 text-center">
+              <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-brand/10 text-brand dark:text-sky-400">
+                <TimerIcon className="h-5 w-5" />
+              </div>
+              <p className="text-sm sm:text-base font-bold text-navy dark:text-white">{date === todayStr ? "No logs yet today" : "No logs for this date"}</p>
+              <p className="mt-1 text-xs text-gray-500 dark:text-slate-400 max-w-xs mx-auto">{date === todayStr ? "Submit your active sprint check-in to earn XP and keep your streak." : "Submit a work block check-in from your dashboard or tap below."}</p>
+              <div className="mt-3.5 flex justify-center">
                 <Button size="sm" onClick={() => setModalOpen(true)} icon={<PlusIcon className="h-4 w-4" />}>
                   Log Work Now
                 </Button>

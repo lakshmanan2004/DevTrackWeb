@@ -106,6 +106,7 @@ export function DeveloperAlerts() {
           ariaLabel="Filter alerts"
           value={filter}
           onChange={setFilter}
+          size="sm"
           options={[
             { id: 'all', label: 'All', count: alerts.length },
             { id: 'unread', label: 'Unread', count: alerts.filter((a: DevAlert) => a.unread).length },
@@ -115,48 +116,48 @@ export function DeveloperAlerts() {
           ]}
         />
 
-        <ul className="space-y-4">
+        <ul className="space-y-2.5 sm:space-y-4">
           {visible.map((alert: DevAlert) => {
             const meta = kindMeta[alert.kind] || kindMeta.reminder;
             return (
               <li
                 key={alert.id}
-                className={`glass-card-interactive flex flex-wrap items-center justify-between gap-3.5 sm:gap-5 rounded-3xl p-4 sm:p-5 ${
+                className={`glass-card-interactive flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-5 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 ${
                   meta.accentBorder
                 }`}
               >
-                <div className="flex items-start gap-3.5 sm:gap-4 flex-1 min-w-0">
+                <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
                   <span
-                    className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-xs ${
+                    className={`inline-flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl shadow-xs ${
                       alert.unread ? meta.iconWrap : meta.seenIconWrap
                     }`}
                   >
                     {meta.icon}
                   </span>
-                  <div className="space-y-0.5">
+                  <div className="space-y-0.5 min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h2 className="text-sm sm:text-base font-bold text-slate-950 dark:text-white tracking-tight leading-snug">
+                      <h2 className="text-xs sm:text-base font-bold text-slate-950 dark:text-white tracking-tight leading-snug break-words">
                         {alert.title}
                       </h2>
                       {alert.unread && (
-                        <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-indigo-400 shadow-sm" aria-label="Unread" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600 dark:bg-indigo-400 shadow-sm" aria-label="Unread" />
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm font-medium text-slate-950 dark:text-slate-100 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-medium text-slate-950 dark:text-slate-100 leading-relaxed break-words">
                       {alert.body}
                     </p>
-                    <p className="text-[11px] sm:text-xs font-medium text-slate-800 dark:text-slate-300 pt-0.5">
+                    <p className="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300 pt-0.5">
                       {alert.time}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center justify-end sm:justify-start gap-2 sm:gap-3 shrink-0 pt-2 sm:pt-0 border-t border-slate-200/40 dark:border-white/5 sm:border-t-0 w-full sm:w-auto">
                   {alert.unread ? (
                     <Button
                       variant="primary"
                       size="sm"
-                      className="px-4 py-2 text-xs font-bold rounded-xl shadow-md"
+                      className="px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-bold rounded-xl shadow-md"
                       onClick={async () => {
                         await api(`/api/alerts/${alert.id}/action`, { method: 'POST', body: { action: 'Mark Seen' } });
                         refetch();
@@ -166,7 +167,7 @@ export function DeveloperAlerts() {
                       Mark Seen
                     </Button>
                   ) : (
-                    <span className="text-xs font-bold text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10">
+                    <span className="text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/10">
                       Seen
                     </span>
                   )}
@@ -174,6 +175,7 @@ export function DeveloperAlerts() {
                     type="button"
                     onClick={() => handleDelete(alert.id)}
                     title="Delete Alert"
+                    aria-label="Delete Alert"
                     className="rounded-xl p-2 text-slate-500 dark:text-slate-300 hover:bg-rose-500/20 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
                   >
                     <Trash2Icon className="h-4 w-4" />
@@ -183,8 +185,8 @@ export function DeveloperAlerts() {
             );
           })}
           {alerts.length === 0 && (
-            <li className="glass-card rounded-3xl p-12 text-center shadow-glass">
-              <p className="text-base font-black text-slate-900 dark:text-white">No alerts yet</p>
+            <li className="glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-center shadow-glass">
+              <p className="text-sm sm:text-base font-black text-slate-900 dark:text-white">No alerts yet</p>
               <p className="mt-1 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
                 Reminders, approvals and rejections will appear here in real time.
               </p>

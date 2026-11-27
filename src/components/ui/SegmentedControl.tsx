@@ -77,9 +77,9 @@ export function SegmentedControl({
   }, [updateBubblePosition]);
 
   const sizeClasses = {
-    sm: 'px-3 py-1 text-[11px]',
-    md: 'px-3.5 py-1.5 text-xs',
-    lg: 'px-5 py-2 text-sm',
+    sm: 'px-2.5 sm:px-3 py-1 text-[11px] shrink-0 whitespace-nowrap',
+    md: 'px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs shrink-0 whitespace-nowrap',
+    lg: 'px-4 sm:px-5 py-2 text-xs sm:text-sm shrink-0 whitespace-nowrap',
   };
 
   return (
@@ -87,7 +87,7 @@ export function SegmentedControl({
       ref={containerRef}
       role="tablist"
       aria-label={ariaLabel}
-      className={`segmented-control-track relative inline-flex items-center gap-1 ${
+      className={`segmented-control-track relative inline-flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
     >
