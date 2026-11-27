@@ -74,13 +74,14 @@ export function WorkLogs() {
         title="My Work Logs"
         subtitle={user?.leaderName ? `Only you and ${user.leaderName} can see these logs` : 'Only you and your Team Leader can see these logs'}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
             <Button
               size="sm"
               onClick={() => setModalOpen(true)}
               icon={<PlusIcon className="h-3.5 w-3.5" />}
             >
-              Log Work Now
+              <span className="hidden sm:inline">Log Work Now</span>
+              <span className="sm:hidden">Log Work</span>
             </Button>
             <Button
               size="sm"
@@ -88,9 +89,10 @@ export function WorkLogs() {
               onClick={() => setLeaveModalOpen(true)}
               icon={<PalmtreeIcon className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />}
             >
-              {currentDayLeave ? 'Manage Leave' : 'Apply Leave / Half-Day'}
+              <span className="hidden sm:inline">{currentDayLeave ? 'Manage Leave' : 'Apply Leave / Half-Day'}</span>
+              <span className="sm:hidden">{currentDayLeave ? 'Leave' : 'Leave'}</span>
             </Button>
-            <div className="glass-surface flex items-center gap-1 rounded-full p-1">
+            <div className="hidden sm:flex glass-surface items-center gap-1 rounded-full p-1">
               <SegmentedControl
                 size="sm"
                 ariaLabel="Filter work log date"
@@ -119,7 +121,29 @@ export function WorkLogs() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-4 sm:space-y-5 p-3.5 sm:p-6 min-w-0">
+        {/* Mobile-only Date Selector */}
+        <div className="sm:hidden glass-card rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-xs">
+          <SegmentedControl
+            size="sm"
+            ariaLabel="Filter work log date"
+            value={date === todayStr ? todayStr : (date === 'all' ? 'all' : '')}
+            onChange={(val) => setDate(val)}
+            options={[
+              { id: todayStr, label: "Today" },
+              { id: 'all', label: "All Logs" }
+            ]}
+          />
+          <label className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer rounded-xl glass-surface">
+            <CalendarIcon className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+            <input
+              type="date"
+              value={date === 'all' || date === todayStr ? '' : date}
+              onChange={(e) => setDate(e.target.value || 'all')}
+              className="bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer w-24"
+            />
+          </label>
+        </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 glass-card rounded-2xl px-5 py-4 shadow-glass">
           <p className="text-sm font-bold text-navy dark:text-white">{dateLabel}</p>
           {loading ? (

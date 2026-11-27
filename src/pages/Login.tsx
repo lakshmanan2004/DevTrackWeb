@@ -135,7 +135,7 @@ export function Login() {
       <div className="pointer-events-none absolute -bottom-40 -right-40 w-[650px] h-[650px] rounded-full bg-gradient-to-tl from-indigo-400/20 via-purple-300/15 to-transparent blur-[130px] dark:from-[#1683FF]/10 dark:via-transparent" />
 
       {/* Left Showcase / Brand Narrative Column */}
-      <div className="relative z-10 w-full lg:w-1/2 p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col justify-between space-y-12">
+      <div className="relative z-10 w-full lg:w-1/2 p-4 sm:p-10 lg:p-16 xl:p-20 flex flex-col justify-between space-y-8 sm:space-y-12">
         {/* Top Logo & Title */}
         <div>
           <Link
@@ -224,8 +224,8 @@ export function Login() {
       </div>
 
       {/* Right Column: Floating Elevated Liquid Glass Authentication Card */}
-      <div className="relative z-10 w-full lg:w-1/2 p-6 sm:p-10 lg:p-14 xl:p-20 flex items-center justify-center">
-        <div className="w-full max-w-lg rounded-3xl border border-white/80 dark:border-white/10 bg-white/80 dark:bg-[#101319]/85 backdrop-blur-3xl p-8 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.55)] space-y-6 transition-all">
+      <div className="relative z-10 w-full lg:w-1/2 p-3.5 sm:p-10 lg:p-14 xl:p-20 flex items-center justify-center">
+        <div className="w-full max-w-lg rounded-3xl border border-white/80 dark:border-white/10 bg-white/80 dark:bg-[#101319]/85 backdrop-blur-3xl p-5 sm:p-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.06)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.55)] space-y-5 sm:space-y-6 transition-all">
           
           {/* Header with Theme Toggle */}
           <div className="flex items-start justify-between gap-4">

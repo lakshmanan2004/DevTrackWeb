@@ -197,7 +197,7 @@ export function UserManagement() {
         } />
 
 
-      <div className="flex-1 space-y-6 p-6">
+      <div className="flex-1 space-y-5 sm:space-y-6 p-3.5 sm:p-6 lg:p-8">
         {toast && (
           <div
             className={`flex items-center justify-between gap-3 rounded-2xl p-4 text-xs font-bold shadow-md transition-all animate-in fade-in slide-in-from-top-2 ${
@@ -222,8 +222,8 @@ export function UserManagement() {
             </button>
           </div>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <label className="relative">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <label className="relative w-full sm:w-auto">
             <SearchIcon
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
               aria-hidden="true" />
@@ -232,7 +232,7 @@ export function UserManagement() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search name or email..."
-              className="glass-input h-10 w-80 pl-10 pr-4 text-xs font-semibold text-slate-800 placeholder:text-slate-400" />
+              className="glass-input h-10 w-full sm:w-80 pl-10 pr-4 text-xs font-semibold text-slate-800 placeholder:text-slate-400" />
           </label>
           <p className="text-xs text-slate-500 font-medium">
             <span className="font-bold text-navy">{roleCounts.dev} Developers</span> ·{' '}

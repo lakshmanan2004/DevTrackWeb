@@ -30,25 +30,41 @@ interface StatCardProps {
   interactive?: boolean;
 }
 
-export const StatCard = React.memo(function StatCard({ label, value, hint, tone = 'grey', icon, onClick, interactive }: StatCardProps) {
+export const StatCard = React.memo(function StatCard({
+  label,
+  value,
+  hint,
+  tone = 'grey',
+  icon,
+  onClick,
+  interactive
+}: StatCardProps) {
   const isClickable = Boolean(onClick || interactive);
   return (
     <div
       onClick={onClick}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
-      className={`${isClickable ? 'glass-card-interactive cursor-pointer' : 'glass-card independent-card'} glass-hover-card flex h-full flex-col p-5`}
+      className={`${
+        isClickable ? 'glass-card-interactive cursor-pointer' : 'glass-card independent-card'
+      } glass-hover-card flex h-full flex-col p-3.5 sm:p-5`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-300">{label}</p>
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <p className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-300 truncate">
+          {label}
+        </p>
         {icon && (
-          <span className={`inline-flex h-8 w-8 items-center justify-center rounded-xl shadow-2xs ${iconTone[tone]}`}>
+          <span className={`inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl shadow-2xs shrink-0 ${iconTone[tone]}`}>
             {icon}
           </span>
         )}
       </div>
-      <p className={`mt-3 text-2xl font-black tracking-tight tabular-nums ${valueTone[tone]}`}>{value}</p>
-      <p className="mt-auto pt-2 text-xs font-medium text-slate-400 dark:text-slate-400">{hint ?? '\u00a0'}</p>
+      <p className={`mt-2 sm:mt-3 text-lg sm:text-2xl font-black tracking-tight tabular-nums truncate ${valueTone[tone]}`}>
+        {value}
+      </p>
+      <p className="mt-auto pt-1 sm:pt-2 text-[10px] sm:text-xs font-medium text-slate-400 dark:text-slate-400 truncate">
+        {hint ?? '\u00a0'}
+      </p>
     </div>
   );
 });

@@ -154,7 +154,7 @@ export function ConnectedDevicesSection() {
   };
 
   return (
-    <section className="glass-card rounded-3xl p-6 shadow-glass space-y-5">
+    <section className="glass-card rounded-3xl p-4 sm:p-6 shadow-glass space-y-4 sm:space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
@@ -174,7 +174,7 @@ export function ConnectedDevicesSection() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <button
             type="button"
             onClick={() => fetchSessions()}

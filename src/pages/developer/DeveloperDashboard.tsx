@@ -278,18 +278,20 @@ export function DeveloperDashboard({ initialOpenSubmit = false }: DeveloperDashb
             : "Track 3 balanced work blocks, active tasks, and daily work log submissions in real time"
         }
         actions={
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap justify-end">
             <Button
               size="sm"
               variant="secondary"
               onClick={() => setLeaveModalOpen(true)}
               icon={<PalmtreeIcon className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />}
             >
-              {todayLeave ? 'Manage Leave' : 'Apply Leave / Half-Day'}
+              <span className="hidden sm:inline">{todayLeave ? 'Manage Leave' : 'Apply Leave / Half-Day'}</span>
+              <span className="sm:hidden">{todayLeave ? 'Leave' : 'Leave'}</span>
             </Button>
             <Button
               size="sm"
               variant="secondary"
+              className="hidden md:inline-flex"
               onClick={triggerTestAlert}
               icon={<Volume2Icon className="h-3.5 w-3.5 text-brand dark:text-[#5AA9FF]" />}
             >
@@ -302,7 +304,7 @@ export function DeveloperDashboard({ initialOpenSubmit = false }: DeveloperDashb
       />
 
       {/* 2. SCROLLABLE DASHBOARD CONTENT */}
-      <div className="flex-1 p-5 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto">
+      <div className="flex-1 p-3.5 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 max-w-[1600px] w-full mx-auto min-w-0">
         
         {/* ACTIVE LEAVE BANNER IF MARKED TODAY */}
         {todayLeave && (
@@ -585,7 +587,7 @@ export function DeveloperDashboard({ initialOpenSubmit = false }: DeveloperDashb
         <DeveloperCalendarWidget />
 
         {/* 7. PRODUCTIVITY STAT CARDS */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="grid gap-2.5 sm:gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <StatCard
             label="Active Time"
             value={stats ? fmtDuration(stats.activeMinutes) : '—'}

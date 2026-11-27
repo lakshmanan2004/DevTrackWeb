@@ -125,7 +125,7 @@ export function LiveDashboard() {
               <button
                 type="button"
                 onClick={() => toggleRadar(true)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   showRadar
                     ? 'bg-brand text-white shadow-sm'
                     : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -133,12 +133,12 @@ export function LiveDashboard() {
                 title="Orbital Command Deck Radar view"
               >
                 <RadioIcon className="h-3.5 w-3.5" />
-                <span>Radar Deck</span>
+                <span className="hidden xs:inline">Radar Deck</span>
               </button>
               <button
                 type="button"
                 onClick={() => toggleRadar(false)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   !showRadar
                     ? 'bg-brand text-white shadow-sm'
                     : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -146,7 +146,7 @@ export function LiveDashboard() {
                 title="Hide Radar and view Developer Cards only"
               >
                 <UsersIcon className="h-3.5 w-3.5" />
-                <span>Developer Cards</span>
+                <span className="hidden xs:inline">Cards</span>
               </button>
             </div>
             <Button
@@ -156,16 +156,16 @@ export function LiveDashboard() {
               className="!bg-gradient-to-r !from-indigo-600/10 !to-purple-600/10 hover:!from-indigo-600/20 hover:!to-purple-600/20 !border-purple-500/30 text-purple-700 dark:text-purple-300 font-bold"
               icon={<SparklesIcon className="h-4 w-4 text-purple-600 dark:text-purple-400" />}
             >
-              AI Executive Digest
+              <span className="hidden sm:inline">AI Executive </span>Digest
             </Button>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-danger-soft px-3 py-1.5 text-xs font-bold text-danger">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-danger-soft px-2.5 py-1.5 text-xs font-bold text-danger">
               <span
                 className={`dt-live h-1.5 w-1.5 rounded-full bg-danger ${connected ? '' : 'bg-gray-400'}`}
                 aria-hidden="true"
               />
-              {connected ? 'LIVE' : 'CONNECTING…'}
+              <span className="hidden sm:inline">{connected ? 'LIVE' : 'CONNECTING…'}</span>
             </span>
-            <span className="text-xs font-semibold text-gray-500">
+            <span className="hidden sm:inline-flex text-xs font-semibold text-gray-500">
               {new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
             </span>
             <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-white">
@@ -181,7 +181,7 @@ export function LiveDashboard() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         {/* COMMAND DECK RADAR (LAZY-LOADED) */}
         {showRadar && (
           <Suspense

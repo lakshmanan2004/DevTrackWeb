@@ -106,7 +106,7 @@ export function AllDevelopers() {
         }
       />
 
-      <div className="flex-1 space-y-5 p-6">
+      <div className="flex-1 space-y-5 p-3.5 sm:p-6 lg:p-8">
         {/* FILTER BAR WITH PROJECT & DEVELOPER DROPDOWNS */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <FilterPills
@@ -121,9 +121,9 @@ export function AllDevelopers() {
             ]}
           />
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             {/* PROJECT DROPDOWN FILTER */}
-            <div className="w-56 sm:w-64">
+            <div className="w-full sm:w-64">
               <Select
                 size="sm"
                 fullWidth
@@ -144,7 +144,7 @@ export function AllDevelopers() {
             </div>
 
             {/* DEVELOPER DROPDOWN FILTER */}
-            <div className="w-52 sm:w-60">
+            <div className="w-full sm:w-60">
               <Select
                 size="sm"
                 fullWidth

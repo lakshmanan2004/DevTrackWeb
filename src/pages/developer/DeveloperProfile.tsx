@@ -148,7 +148,7 @@ export function DeveloperProfile() {
         }
       />
 
-      <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto min-w-0">
+      <div className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto min-w-0">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start w-full min-w-0">
           <aside className="w-full xl:col-span-4 space-y-6 min-w-0">
             <section className="glass-card rounded-3xl p-5 text-center shadow-glass">
