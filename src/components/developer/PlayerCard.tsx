@@ -18,11 +18,11 @@ export const PlayerCard = React.memo(function PlayerCard() {
   const unlockedBadges = (stats?.badges || []).filter((b) => b.unlocked);
 
   return (
-    <section className="glass-card rounded-3xl p-6 sm:p-7 shadow-glass relative overflow-hidden transition-all">
-      <div className="flex flex-wrap items-center justify-between gap-5 relative z-10">
+    <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 shadow-glass relative overflow-hidden transition-all">
+      <div className="flex flex-wrap items-center justify-between gap-3.5 sm:gap-5 relative z-10">
         {/* Left: Player Profile & Level */}
-        <div className="flex items-center gap-4 min-w-0">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand/10 dark:bg-[rgba(22,131,255,0.16)] border border-brand/20 dark:border-[rgba(22,131,255,0.35)] text-brand dark:text-[#5AA9FF] font-black text-xl shadow-glass">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <div className="relative flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-brand/10 dark:bg-[rgba(22,131,255,0.16)] border border-brand/20 dark:border-[rgba(22,131,255,0.35)] text-brand dark:text-[#5AA9FF] font-black text-lg sm:text-xl shadow-glass">
             <span>L{level}</span>
             <div
               className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-amber-950 font-black shadow-sm ring-2 ring-white dark:ring-[#14171A]"
@@ -48,7 +48,7 @@ export const PlayerCard = React.memo(function PlayerCard() {
         </div>
 
         {/* Right: Streak & Badges summary */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end shrink-0">
           {/* Calm Daily Streak Counter (no glow) */}
           <div
             className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 shadow-glass"

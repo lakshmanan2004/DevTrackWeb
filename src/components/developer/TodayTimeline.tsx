@@ -189,51 +189,51 @@ export function TodayTimeline({
       }).length;
 
   return (
-    <section aria-label="Today's timeline" className="glass-card rounded-3xl p-6 sm:p-7 shadow-glass">
+    <section aria-label="Today's timeline" className="glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 shadow-glass">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/60 dark:border-white/10 pb-5">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-slate-200/60 dark:border-white/10 pb-3.5 sm:pb-5">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base sm:text-lg font-black text-navy dark:text-white tracking-tight">
               Today&apos;s Timeline
             </h2>
             <span className="rounded-full bg-blue-500/10 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300 border border-blue-300/80 dark:border-blue-500/30 text-[10px] font-bold px-2.5 py-0.5">
-              {activeLunchSlot === 11 ? '3 Work Blocks · 8h Total' : '4 Work Blocks (2 hrs each) · 8h Total'}
+              {activeLunchSlot === 11 ? '3 Blocks · 8h' : '4 Blocks (2h each) · 8h'}
             </span>
             {isHoliday && (
-              <span className="rounded-full bg-purple-500/10 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/30 text-[10px] font-bold px-3 py-0.5 shadow-2xs">
+              <span className="rounded-full bg-purple-500/10 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/30 text-[10px] font-bold px-2.5 py-0.5 shadow-2xs">
                 🎉 Holiday: {holidayName || 'Holiday'}
               </span>
             )}
             {todayLeave && (
-              <span className="rounded-full bg-amber-500/10 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 text-[10px] font-bold px-3 py-0.5 shadow-2xs">
+              <span className="rounded-full bg-amber-500/10 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 text-[10px] font-bold px-2.5 py-0.5 shadow-2xs">
                 🌴 {todayLeave.type === 'full_day' ? 'Full-Day Leave' : 'Half-Day Leave'}
               </span>
             )}
           </div>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 leading-snug">
             {isHoliday
               ? 'Organization Holiday — Work check-ins paused today'
               : activeLunchSlot === 11
-              ? '8:00 AM – 5:00 PM schedule (8-11 Morning Sprint, 11-12 Lunch, 12-2:30 Afternoon 1, 2:30-5 Afternoon 2)'
+              ? '8:00 AM – 5:00 PM schedule (8-11 Sprint, 11-12 Lunch, 12-2:30, 2:30-5)'
               : '8:00 AM – 5:00 PM schedule (8-10, 10-12, 12-1 Lunch, 1-3, 3-5)'}
           </p>
         </div>
 
         {/* Live Status Badges */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold">
             <CheckIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{completedBlocksCount} of {totalWorkBlocks} Logged</span>
           </div>
           {missedBlocksCount > 0 && (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-100/80 dark:bg-rose-950/50 border border-rose-300/80 dark:border-rose-500/30 text-rose-800 dark:text-rose-200 font-bold">
+            <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl bg-rose-100/80 dark:bg-rose-950/50 border border-rose-300/80 dark:border-rose-500/30 text-rose-800 dark:text-rose-200 font-bold">
               <AlertTriangleIcon className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
               <span>{missedBlocksCount} Missed</span>
             </div>
           )}
           {!isHoliday && (
-            <div className={`flex items-center gap-1.5 px-3 py-1 rounded-xl font-bold shadow-2xs ${
+            <div className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl font-bold shadow-2xs ${
               status.isBeforeWork
                 ? 'bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-300'
                 : status.isLunch
@@ -371,10 +371,49 @@ export function TodayTimeline({
               ? formatTimeUntil(isLunch ? lunch.startHour : item.block.startHour, timeFloat)
               : '';
 
+            const statusBadge = isCurrent ? (
+              <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-black uppercase tracking-wider shadow-sm ${
+                isLunch || isExcused
+                  ? isHoliday
+                    ? 'bg-purple-600 text-white font-black shadow-[0_0_12px_rgba(168,85,247,0.5)] ring-1 ring-purple-400'
+                    : 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)] ring-1 ring-amber-400'
+                  : 'bg-blue-600 text-white shadow-[0_0_14px_rgba(37,99,235,0.6)] ring-1 ring-blue-400'
+              }`}>
+                <span className="h-1.5 w-1.5 rounded-full bg-white opacity-90" />
+                {isLunch ? 'Lunch Active' : isHoliday ? 'Holiday' : isExcused ? 'On Leave' : 'Live Now'}
+              </span>
+            ) : isPast ? (
+              isLunch ? (
+                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80">
+                  Break Done
+                </span>
+              ) : hasLogs ? (
+                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/30">
+                  Logged
+                </span>
+              ) : isExcused ? (
+                <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  isHoliday
+                    ? 'text-purple-800 dark:text-purple-200 bg-purple-100/90 dark:bg-purple-950/60 border border-purple-300 dark:border-purple-500/30'
+                    : 'text-amber-800 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-500/30'
+                }`}>
+                  {isHoliday ? 'Holiday' : 'Excused'}
+                </span>
+              ) : (
+                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold text-rose-800 dark:text-rose-200 bg-rose-100/90 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-500/30">
+                  Missed
+                </span>
+              )
+            ) : (
+              <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60">
+                Upcoming
+              </span>
+            );
+
             return (
-              <li key={item.slot + '-' + index} className="flex gap-3 sm:gap-4">
-                {/* Time & Duration Column */}
-                <div className="w-28 sm:w-32 shrink-0 pt-1 text-right">
+              <li key={item.slot + '-' + index} className="flex gap-2.5 sm:gap-4">
+                {/* Desktop Time & Duration Column (hidden on mobile to prevent 90px narrow cards) */}
+                <div className="hidden md:block w-32 shrink-0 pt-1 text-right">
                   <span className="block text-xs font-mono font-bold tabular-nums text-slate-800 dark:text-slate-100">
                     {item.label}
                   </span>
@@ -384,62 +423,37 @@ export function TodayTimeline({
 
                   {/* Clear status pill */}
                   <div className="mt-1">
-                    {isCurrent ? (
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shadow-sm ${
-                        isLunch || isExcused
-                          ? isHoliday
-                            ? 'bg-purple-600 text-white font-black shadow-[0_0_12px_rgba(168,85,247,0.5)] ring-1 ring-purple-400'
-                            : 'bg-amber-500 text-slate-950 font-black shadow-[0_0_12px_rgba(245,158,11,0.5)] ring-1 ring-amber-400'
-                          : 'bg-blue-600 text-white shadow-[0_0_14px_rgba(37,99,235,0.6)] ring-1 ring-blue-400'
-                      }`}>
-                        <span className="h-1.5 w-1.5 rounded-full bg-white opacity-90" />
-                        {isLunch ? 'Lunch Active' : isHoliday ? 'Holiday' : isExcused ? 'On Leave' : 'Live Now'}
-                      </span>
-                    ) : isPast ? (
-                      isLunch ? (
-                        <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80">
-                          Break Done
-                        </span>
-                      ) : hasLogs ? (
-                        <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/30">
-                          Logged
-                        </span>
-                      ) : isExcused ? (
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold ${
-                          isHoliday
-                            ? 'text-purple-800 dark:text-purple-200 bg-purple-100/90 dark:bg-purple-950/60 border border-purple-300 dark:border-purple-500/30'
-                            : 'text-amber-800 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-500/30'
-                        }`}>
-                          {isHoliday ? 'Holiday' : 'Excused'}
-                        </span>
-                      ) : (
-                        <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold text-rose-800 dark:text-rose-200 bg-rose-100/90 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-500/30">
-                          Missed
-                        </span>
-                      )
-                    ) : (
-                      <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60">
-                        Upcoming
-                      </span>
-                    )}
+                    {statusBadge}
                   </div>
                 </div>
 
                 {/* Vertical Spine & Node */}
-                <div className="flex w-4 shrink-0 flex-col items-center">
-                  <span className={`mt-2 h-3.5 w-3.5 shrink-0 rounded-full transition-all ${dotTone}`} aria-hidden="true" />
+                <div className="flex w-3.5 md:w-4 shrink-0 flex-col items-center">
+                  <span className={`mt-1.5 md:mt-2 h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 rounded-full transition-all ${dotTone}`} aria-hidden="true" />
                   {index < timelineItems.length - 1 && (
                     <span className="w-px flex-1 bg-slate-200/80 dark:bg-white/15 my-1.5" aria-hidden="true" />
                   )}
                 </div>
 
                 {/* Content Card Column */}
-                <div className={`min-w-0 flex-1 ${index < timelineItems.length - 1 ? 'pb-6' : 'pb-2'}`}>
+                <div className={`min-w-0 flex-1 ${index < timelineItems.length - 1 ? 'pb-4 md:pb-6' : 'pb-1 md:pb-2'}`}>
+                  {/* Mobile-only compact time & status header above full-width card */}
+                  <div className="flex md:hidden flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-xs font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        {item.label}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                        · {item.duration}
+                      </span>
+                    </div>
+                    {statusBadge}
+                  </div>
                   {/* ==================== 1. LUNCH BREAK ==================== */}
                   {isLunch ? (
                     isCurrent ? (
                       /* Active Lunch Break */
-                      <article className="hover-tile rounded-2xl border-2 border-amber-500/80 dark:border-amber-400/90 bg-gradient-to-r from-amber-50/95 via-orange-50/60 to-white dark:from-amber-950/60 dark:via-slate-900/80 dark:to-slate-900/90 p-5 sm:p-6 shadow-glass ring-1 ring-amber-400/40 shadow-[0_0_24px_rgba(245,158,11,0.20)]">
+                      <article className="hover-tile rounded-2xl border-2 border-amber-500/80 dark:border-amber-400/90 bg-gradient-to-r from-amber-50/95 via-orange-50/60 to-white dark:from-amber-950/60 dark:via-slate-900/80 dark:to-slate-900/90 p-3.5 sm:p-5 lg:p-6 shadow-glass ring-1 ring-amber-400/40 shadow-[0_0_24px_rgba(245,158,11,0.20)]">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
                             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-900/70 text-amber-900 dark:text-amber-100 text-xl shadow-inner">
@@ -512,7 +526,7 @@ export function TodayTimeline({
                       {hasLogs ? (
                         /* Active block with logs submitted */
                         <>
-                          <article className="hover-tile rounded-2xl border-2 border-emerald-500/80 dark:border-emerald-400/90 bg-gradient-to-r from-emerald-50/95 via-teal-50/60 to-white dark:from-emerald-950/60 dark:via-slate-900/80 dark:to-slate-900/90 p-5 sm:p-6 shadow-glass ring-1 ring-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.20)] relative overflow-hidden">
+                          <article className="hover-tile rounded-2xl border-2 border-emerald-500/80 dark:border-emerald-400/90 bg-gradient-to-r from-emerald-50/95 via-teal-50/60 to-white dark:from-emerald-950/60 dark:via-slate-900/80 dark:to-slate-900/90 p-3.5 sm:p-5 lg:p-6 shadow-glass ring-1 ring-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.20)] relative overflow-hidden">
                             <div className="flex flex-wrap items-center justify-between gap-4">
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -584,7 +598,7 @@ export function TodayTimeline({
                         </article>
                       ) : (
                         /* Active block awaiting check-in */
-                        <article className="hover-tile rounded-2xl border-2 border-blue-500/80 dark:border-blue-400/90 bg-gradient-to-br from-blue-50/90 via-indigo-50/40 to-white/90 dark:from-blue-950/60 dark:via-slate-900/80 dark:to-slate-900/90 p-5 sm:p-6 shadow-glass ring-1 ring-blue-500/40 shadow-[0_0_28px_rgba(37,99,235,0.25)] relative overflow-hidden">
+                        <article className="hover-tile rounded-2xl border-2 border-blue-500/80 dark:border-blue-400/90 bg-gradient-to-br from-blue-50/90 via-indigo-50/40 to-white/90 dark:from-blue-950/60 dark:via-slate-900/80 dark:to-slate-900/90 p-3.5 sm:p-5 lg:p-6 shadow-glass ring-1 ring-blue-500/40 shadow-[0_0_28px_rgba(37,99,235,0.25)] relative overflow-hidden">
                           <div className="flex flex-wrap items-start justify-between gap-4">
                             <div className="flex-1 min-w-0">
                               <div className="flex flex-wrap items-center gap-2">

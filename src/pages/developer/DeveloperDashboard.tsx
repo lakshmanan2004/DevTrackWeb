@@ -344,13 +344,13 @@ export function DeveloperDashboard({ initialOpenSubmit = false }: DeveloperDashb
         )}
 
         {/* 3. HERO / GREETING SECTION */}
-        <section className="glass-card rounded-3xl p-6 sm:p-7 shadow-glass relative overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-5 relative z-10">
-            <div className="space-y-1.5 min-w-0">
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-950 dark:text-[#F5F5F5]">
+        <section className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 shadow-glass relative overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3.5 sm:gap-5 relative z-10">
+            <div className="space-y-1 sm:space-y-1.5 min-w-0">
+              <h2 className="text-xl sm:text-3xl font-black tracking-tight text-slate-950 dark:text-[#F5F5F5]">
                 {greetingTime}, {firstName} 👋
               </h2>
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3 text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-[#A1A1AA]">
                 <span>{formattedDate}</span>
                 <span>•</span>
                 <span>Team: <strong className="text-slate-800 dark:text-slate-200">{user?.teamName || 'Unassigned'}</strong></span>
@@ -359,7 +359,7 @@ export function DeveloperDashboard({ initialOpenSubmit = false }: DeveloperDashb
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end shrink-0">
               <Badge tone={todayLeave ? 'yellow' : 'green'} dot className="px-3 py-1.5 text-xs font-bold shadow-2xs">
                 {todayLeave ? (todayLeave.type === 'full_day' ? 'On Leave' : 'Half-Day') : 'Active'}
               </Badge>
@@ -379,15 +379,15 @@ export function DeveloperDashboard({ initialOpenSubmit = false }: DeveloperDashb
 
         {/* 4. INVOLVED PROJECT CARD */}
         {activeProject ? (
-          <section className="glass-card glass-blue independent-card rounded-3xl p-5 sm:p-6 shadow-glass space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 dark:bg-[rgba(22,131,255,0.16)] border border-brand/20 dark:border-[rgba(22,131,255,0.35)] text-brand dark:text-[#5AA9FF] shadow-glass shrink-0">
-                  <FolderKanbanIcon className="h-6 w-6" />
+          <section className="glass-card glass-blue independent-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-glass space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-brand/10 dark:bg-[rgba(22,131,255,0.16)] border border-brand/20 dark:border-[rgba(22,131,255,0.35)] text-brand dark:text-[#5AA9FF] shadow-glass shrink-0">
+                  <FolderKanbanIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <h3 className="text-base font-bold text-slate-950 dark:text-[#F5F5F5] truncate">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-950 dark:text-[#F5F5F5] break-words">
                       Involved Project: {activeProject.name}
                     </h3>
                     <Badge tone={activeProject.status === 'completed' ? 'green' : 'blue'} className="text-[10px] font-extrabold uppercase">
